@@ -6,14 +6,12 @@ import {
   ArrowDownRight,
   ChevronDown,
   Globe2,
-  Sparkles,
   Tablet,
 } from "lucide-react";
 import { BlurText } from "@/components/react-bits/BlurText";
 import { MagneticButton } from "@/components/react-bits/MagneticButton";
 import { CountUp } from "@/components/react-bits/CountUp";
 import { SpotlightCard } from "@/components/react-bits/SpotlightCard";
-import { KANKOTRI_PROJECTS } from "@/data/kankotri-data";
 
 const FLOATING_SPARKS = [
   { left: "12%", top: "22%", delay: 0, duration: 5.5, size: 5 },
@@ -158,48 +156,6 @@ export function HeroSection() {
             <Tablet className="h-4 w-4 text-[#e6c58f]" />
             <span>See Tablet &amp; Mobile Preview</span>
           </MagneticButton>
-        </motion.div>
-
-        {/* Interactive Levitating Mini-Kankotri Cards */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2"
-        >
-          {KANKOTRI_PROJECTS.map((item, idx) => (
-            <motion.a
-              key={item.id}
-              href="#works"
-              animate={{ y: idx === 0 ? [0, -5, 0] : [0, 5, 0] }}
-              transition={{
-                duration: 5.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              whileHover={{ scale: 1.025, y: -4 }}
-              className="group relative flex items-center justify-between overflow-hidden rounded-2xl border border-[#e6c58f]/25 p-4 text-left backdrop-blur-md transition-colors hover:border-[#e6c58f]/60"
-              style={{
-                background: `linear-gradient(135deg, ${item.previewColors.bg}ee, ${item.previewColors.card}dd)`,
-              }}
-            >
-              <div>
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-widest text-[#e6c58f]">
-                  <Sparkles className="h-3 w-3" />
-                  <span>{item.themeName}</span>
-                </span>
-                <div className="font-editorial mt-1 text-xl font-semibold text-[#fbf3ea]">
-                  {item.title}
-                </div>
-                <div className="font-gujarati text-xs text-[#e6c58f]/85">
-                  {item.gujaratiTitle}
-                </div>
-              </div>
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e6c58f]/35 bg-black/25 text-[#e6c58f] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <ArrowDownRight className="h-4 w-4" />
-              </div>
-            </motion.a>
-          ))}
         </motion.div>
 
         {/* Animated Diamond Rule */}
