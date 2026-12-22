@@ -13,79 +13,22 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
-async function sendInquiryEmail(payload: {
+async function sendViaNodemailer(payload: {
   name: string;
   email: string;
   eventDate: string;
   theme: string;
   message: string;
 }): Promise<{ sent: boolean; error?: string }> {
-  const { name, email, eventDate, theme, message } = payload;
-
-  // 1. Web3Forms over HTTPS (port 443)
-  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY;
-  if (web3FormsKey) {
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({
-        access_key: web3FormsKey,
-        subject: `New Kankotri Crafts Inquiry — ${name}`,
-        from_name: "Kankotri Crafts Studio",
-        replyto: email || undefined,
-        name,
-        email: email || "Not provided",
-        wedding_date: eventDate || "Flexible",
-        preferred_theme: theme || "Not specified",
-        message,
-      }),
-    });
-
-    const data = await res.json();
-    if (!res.ok || !data?.success) {
-      return { sent: false, error: data?.message || "Failed to send via Web3Forms." };
-    }
-    return { sent: true };
-  }
-
-  // 2. Resend over HTTPS (port 443)
-  const resendKey = process.env.RESEND_API_KEY;
-  if (resendKey) {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${resendKey}`,
-      },
-      signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({
-        from: "Kankotri Crafts <onboarding@resend.dev>",
-        to: [TARGET_EMAIL],
-        reply_to: email || undefined,
-        subject: `New Kankotri Crafts Inquiry — ${name}`,
-        text: `Name: ${name}\nClient Email: ${email || "Not provided"}\nWedding Date: ${eventDate || "Flexible"}\nPreferred Theme: ${theme || "Not specified"}\n\nMessage:\n${message}`,
-      }),
-    });
-
-    if (!res.ok) {
-      return { sent: false, error: "Failed to send via Resend." };
-    }
-    return { sent: true };
-  }
-
-  // 3. Nodemailer Gmail SMTP
   const appPassword = process.env.GMAIL_APP_PASSWORD;
   if (!appPassword) {
     return {
       sent: false,
-      error:
-        "No email transport configured (set WEB3FORMS_ACCESS_KEY or GMAIL_APP_PASSWORD).",
+      error: "GMAIL_APP_PASSWORD is not configured in .env.local.",
     };
   }
+
+  const { name, email, eventDate, theme, message } = payload;
 
   const transporter = nodemailer.createTransport({
     host: "smtp.gmail.com",
@@ -157,7 +100,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Save to MongoDB if MONGODB_URI is configured
+    // 1. Save inquiry to MongoDB if MONGODB_URI is configured
     let savedToDb = false;
     let insertedId: unknown = null;
     const db = await getMongoDatabase();
@@ -175,10 +118,10 @@ export async function POST(request: Request) {
       insertedId = result.insertedId;
     }
 
-    // Attempt email delivery
+    // 2. Send email via Nodemailer (Gmail SMTP)
     let emailResult: { sent: boolean; error?: string } = { sent: false };
     try {
-      emailResult = await sendInquiryEmail({
+      emailResult = await sendViaNodemailer({
         name,
         email,
         eventDate,
@@ -186,14 +129,14 @@ export async function POST(request: Request) {
         message,
       });
     } catch (err) {
-      console.error("Inquiry email error:", err);
+      console.error("Nodemailer error:", err);
       const code = (err as { code?: string })?.code;
       emailResult = {
         sent: false,
         error:
           code === "ETIMEDOUT" || code === "ECONNREFUSED"
-            ? "Outbound SMTP is blocked on this network. Add WEB3FORMS_ACCESS_KEY to .env.local."
-            : "Email delivery failed.",
+            ? "Outbound SMTP (port 465) is blocked on this network."
+            : "Nodemailer delivery failed.",
       };
     }
 
@@ -212,7 +155,7 @@ export async function POST(request: Request) {
           ok: false,
           error:
             emailResult.error ||
-            "Configure MONGODB_URI or WEB3FORMS_ACCESS_KEY in .env.local.",
+            "Configure MONGODB_URI and GMAIL_APP_PASSWORD in .env.local.",
         },
         { status: 502 }
       );
