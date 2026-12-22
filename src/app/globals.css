@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-obsidian: #12070d;
+  --bg-royal: #1d0b14;
+  --bg-card: #28101c;
+  --gold: #e6c58f;
+  --gold-deep: #b98a4e;
+  --cream: #fbf3ea;
+  --cream-soft: #dfd0c0;
+  --wine: #7a1f3d;
+  --rose: #d9738b;
+  --emerald: #0f2a24;
+  --emerald-accent: #1f5a45;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-script: var(--font-script);
+  --font-gujarati-serif: var(--font-gujarati-serif);
+  --font-gujarati-sans: var(--font-gujarati-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-obsidian);
+    color: var(--cream);
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--cream);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-script {
+  font-family: var(--font-script), cursive;
+}
+
+.font-gujarati {
+  font-family: var(--font-gujarati-serif), var(--font-gujarati-sans), serif;
+}
+
+.glass-panel {
+  background: rgba(34, 13, 24, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(230, 197, 143, 0.16);
+}
+
+.diamond-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.diamond-rule::before,
+.diamond-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(230, 197, 143, 0.55));
+}
+
+.diamond-rule::after {
+  transform: scaleX(-1);
+}
+
+/* React Bits ShinyText animation */
+@keyframes shiny-sweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.shiny-text {
+  background: linear-gradient(
+    110deg,
+    rgba(230, 197, 143, 0.65) 35%,
+    #fff7e8 50%,
+    rgba(230, 197, 143, 0.65) 65%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny-sweep 4.5s ease-in-out infinite;
+}
+
+/* Infinite marquee for testimonials */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle heritage mandala rotation */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 48s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #12070d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(230, 197, 143, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 197, 143, 0.45);
 }
