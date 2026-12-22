@@ -57,8 +57,11 @@ export function HeroSection() {
         </motion.div>
 
         {/* Main Editorial Headline with BlurText */}
-        <h1 className="font-editorial mx-auto max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-[#fbf3ea] sm:text-6xl lg:text-7xl">
-          <BlurText text="Royal Digital Kankotri Experiences Crafted for Global Celebrations" />
+        <h1 className="font-editorial mx-auto max-w-4xl text-4xl font-semibold leading-[1.1] tracking-tight text-[#fbf3ea] sm:text-6xl lg:text-7xl">
+          <BlurText
+            text="Royal Digital Kankotri for Timeless Celebrations"
+            className="justify-center"
+          />
         </h1>
 
         <motion.p
