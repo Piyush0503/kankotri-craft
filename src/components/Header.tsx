@@ -34,16 +34,16 @@ export function Header() {
       <div
         className={`mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-300 sm:px-6 ${
           scrolled
-            ? "glass-panel shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
-            : "border border-[#e6c58f]/12 bg-[#1a0912]/55 backdrop-blur-md"
+            ? "glass-panel shadow-[0_12px_36px_rgba(78,52,24,0.12)]"
+            : "border border-[#8c5f18]/18 bg-[#fdf9f1]/75 backdrop-blur-md"
         }`}
       >
         {/* Brand */}
         <a href="#" className="group flex items-center gap-3">
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#e6c58f]/40 bg-gradient-to-br from-[#431a2e] to-[#12070d] shadow-inner">
+          <div className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#8c5f18]/35 bg-gradient-to-br from-[#fdf9f1] to-[#e6d7be] shadow-inner">
             <svg
               viewBox="0 0 32 32"
-              className="h-5 w-5 text-[#e6c58f] transition-transform duration-500 group-hover:rotate-45"
+              className="h-5 w-5 text-[#8c5f18] transition-transform duration-500 group-hover:rotate-45"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.5"
@@ -53,10 +53,10 @@ export function Header() {
             </svg>
           </div>
           <div className="leading-tight">
-            <span className="font-editorial block text-lg font-semibold tracking-wide text-[#fbf3ea]">
-              Kankotri <span className="text-[#e6c58f]">Crafts</span>
+            <span className="font-editorial block text-lg font-semibold tracking-wide text-[#2b1e14]">
+              Kankotri <span className="text-[#8c5f18]">Crafts</span>
             </span>
-            <span className="font-gujarati block text-[10px] tracking-wider text-[#e6c58f]/80">
+            <span className="font-gujarati block text-[10px] tracking-wider text-[#734912]/85">
               શ્રી ગણેશાય નમઃ • શુભ વિવાહ
             </span>
           </div>
@@ -71,13 +71,13 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setActiveHash(item.href)}
-                className="relative rounded-full px-4 py-1.5 text-sm font-medium text-[#dfd0c0] transition-colors hover:text-[#fbf3ea]"
+                className="relative rounded-full px-4 py-1.5 text-sm font-medium text-[#5c4632] transition-colors hover:text-[#2b1e14]"
               >
                 {isActive && (
                   <motion.span
                     layoutId="activeNavPill"
                     transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-full border border-[#e6c58f]/30 bg-[#e6c58f]/12"
+                    className="absolute inset-0 rounded-full border border-[#8c5f18]/30 bg-[#8c5f18]/10"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -91,7 +91,7 @@ export function Header() {
           <div className="hidden sm:block">
             <MagneticButton
               href="#contact"
-              className="gap-2 rounded-full bg-gradient-to-r from-[#e6c58f] to-[#c99b52] px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[#1a0912] shadow-[0_0_24px_rgba(230,197,143,0.28)] transition-shadow hover:shadow-[0_0_32px_rgba(230,197,143,0.45)]"
+              className="gap-2 rounded-full bg-gradient-to-r from-[#8c5f18] to-[#6e470c] px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[#fffdf8] shadow-[0_8px_24px_rgba(140,95,24,0.22)] transition-shadow hover:shadow-[0_12px_30px_rgba(140,95,24,0.34)]"
             >
               <Sparkles className="h-3.5 w-3.5" />
               <span>Book Design</span>
@@ -103,7 +103,7 @@ export function Header() {
             type="button"
             aria-label="Toggle Menu"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e6c58f]/25 bg-[#28101c]/80 text-[#e6c58f] md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#8c5f18]/30 bg-[#fdf9f1] text-[#8c5f18] md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -118,7 +118,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.25 }}
-            className="glass-panel mx-auto mt-3 max-w-6xl rounded-3xl p-4 md:hidden"
+            className="glass-panel mx-auto mt-3 max-w-6xl rounded-3xl p-4 shadow-xl md:hidden"
           >
             <div className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
@@ -129,7 +129,7 @@ export function Header() {
                     setActiveHash(item.href);
                     setMobileOpen(false);
                   }}
-                  className="rounded-2xl px-4 py-3 text-sm font-medium text-[#fbf3ea] transition-colors hover:bg-[#e6c58f]/10"
+                  className="rounded-2xl px-4 py-3 text-sm font-medium text-[#2b1e14] transition-colors hover:bg-[#8c5f18]/10"
                 >
                   {item.label}
                 </a>
@@ -137,7 +137,7 @@ export function Header() {
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#e6c58f] to-[#c99b52] px-4 py-3 text-sm font-semibold text-[#1a0912]"
+                className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#8c5f18] to-[#6e470c] px-4 py-3 text-sm font-semibold text-[#fffdf8]"
               >
                 <Sparkles className="h-4 w-4" />
                 <span>Start Your Digital Kankotri</span>

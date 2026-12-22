@@ -32,28 +32,34 @@ const STATS = [
 
 const HERO_PALETTES = [
   {
+    id: "ivory",
+    name: "Ivory Sandstone",
+    bg: "#fdf9f1",
+    bgDeep: "#efe3cf",
+    text: "#2b1e14",
+    accent: "#8c5f18",
+    rose: "#8a2c3d",
+    dot: "#e6d7be",
+  },
+  {
     id: "wine",
     name: "Royal Wine",
     bg: "#2a0e1b",
     bgDeep: "#14060d",
+    text: "#fbf3ea",
     accent: "#e6c58f",
     rose: "#f2a7b5",
+    dot: "#2a0e1b",
   },
   {
     id: "emerald",
     name: "Royal Emerald",
     bg: "#12342c",
     bgDeep: "#091b17",
+    text: "#f6f1e4",
     accent: "#e6c27a",
     rose: "#f2a7b5",
-  },
-  {
-    id: "peacock",
-    name: "Peacock Sapphire",
-    bg: "#132642",
-    bgDeep: "#091221",
-    accent: "#ecc982",
-    rose: "#f0adc0",
+    dot: "#12342c",
   },
 ];
 
@@ -61,7 +67,7 @@ function Diya({ delay }: { delay: number }) {
   return (
     <span aria-hidden="true" className="flex flex-col items-center">
       <motion.span
-        className="h-4 w-2.5 origin-bottom rounded-[50%_50%_50%_50%/65%_65%_35%_35%] bg-gradient-to-t from-[#e8641a] to-[#ffd45c] shadow-[0_0_16px_5px_rgba(255,175,60,0.45)]"
+        className="h-4 w-2.5 origin-bottom rounded-[50%_50%_50%_50%/65%_65%_35%_35%] bg-gradient-to-t from-[#d95f18] to-[#ffd45c] shadow-[0_0_14px_4px_rgba(217,130,30,0.4)]"
         animate={{
           scaleY: [1, 1.18, 0.92, 1.1, 1],
           scaleX: [1, 0.92, 1.06, 0.96, 1],
@@ -74,7 +80,7 @@ function Diya({ delay }: { delay: number }) {
           ease: "easeInOut",
         }}
       />
-      <span className="h-2.5 w-7 rounded-b-full bg-gradient-to-b from-[#d99b43] to-[#8c521b]" />
+      <span className="h-2.5 w-7 rounded-b-full bg-gradient-to-b from-[#b97d32] to-[#7a4b14]" />
     </span>
   );
 }
@@ -116,17 +122,24 @@ function RoyalKankotriHeroCard() {
             background: `radial-gradient(circle at 50% 28%, ${active.bg} 0%, ${active.bgDeep} 100%)`,
           }}
           transition={{ duration: 0.55 }}
-          className="relative aspect-[3/4.1] w-full overflow-hidden rounded-t-[175px] rounded-b-3xl border border-[#e6c58f]/40 p-6 text-center shadow-[0_32px_90px_rgba(0,0,0,0.75),0_0_55px_rgba(230,197,143,0.14)]"
+          className="relative aspect-[3/4.1] w-full overflow-hidden rounded-t-[175px] rounded-b-3xl border border-[#8c5f18]/35 p-6 text-center shadow-[0_28px_75px_rgba(78,52,24,0.18)]"
         >
-          {/* Double Gold Filigree Arch Border */}
-          <div className="pointer-events-none absolute inset-3 rounded-t-[164px] rounded-b-2xl border border-[#e6c58f]/45" />
-          <div className="pointer-events-none absolute inset-4.5 rounded-t-[156px] rounded-b-xl border border-[#e6c58f]/18" />
+          {/* Double Bronze/Gold Filigree Arch Border */}
+          <div
+            className="pointer-events-none absolute inset-3 rounded-t-[164px] rounded-b-2xl border"
+            style={{ borderColor: `${active.accent}66` }}
+          />
+          <div
+            className="pointer-events-none absolute inset-4.5 rounded-t-[156px] rounded-b-xl border"
+            style={{ borderColor: `${active.accent}2e` }}
+          />
 
-          {/* Subtle Rotating Mandala behind Card Content */}
+          {/* Subtle Rotating Mandala */}
           <svg
             aria-hidden="true"
             viewBox="0 0 200 200"
-            className="animate-slow-spin pointer-events-none absolute top-1/2 left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 text-[#e6c58f] opacity-[0.07]"
+            className="animate-slow-spin pointer-events-none absolute top-1/2 left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 opacity-[0.09]"
+            style={{ color: active.accent }}
             fill="none"
             stroke="currentColor"
             strokeWidth="0.8"
@@ -136,39 +149,24 @@ function RoyalKankotriHeroCard() {
             <circle cx="100" cy="100" r="40" strokeDasharray="2 3" />
           </svg>
 
-          {/* Drifting Gold Sparkles */}
-          {!reduce && (
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-              {[
-                { left: "22%", top: "28%", d: 0 },
-                { left: "76%", top: "24%", d: 0.9 },
-                { left: "26%", top: "68%", d: 1.5 },
-                { left: "72%", top: "64%", d: 0.4 },
-              ].map((s, idx) => (
-                <motion.span
-                  key={idx}
-                  animate={{ y: [0, -10, 0], opacity: [0.25, 0.85, 0.25] }}
-                  transition={{
-                    duration: 3.4 + idx * 0.4,
-                    delay: s.d,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  style={{ left: s.left, top: s.top }}
-                  className="absolute h-1.5 w-1.5 rounded-full bg-[#e6c58f]"
-                />
-              ))}
-            </div>
-          )}
-
           {/* Inner Kankotri Content */}
           <div className="relative z-10 flex h-full flex-col items-center justify-between pt-6 pb-2">
             {/* Top Crown Emblem + Blessing */}
             <div className="flex flex-col items-center">
-              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full border border-[#e6c58f]/45 bg-[#e6c58f]/10 text-[#e6c58f]">
+              <div
+                className="mb-2 flex h-10 w-10 items-center justify-center rounded-full border"
+                style={{
+                  borderColor: `${active.accent}66`,
+                  backgroundColor: `${active.accent}18`,
+                  color: active.accent,
+                }}
+              >
                 <Sparkles className="h-4 w-4" />
               </div>
-              <span className="font-gujarati text-xs font-medium tracking-wider text-[#e6c58f]">
+              <span
+                className="font-gujarati text-xs font-medium tracking-wider"
+                style={{ color: active.accent }}
+              >
                 ॥ શ્રી ગણેશાય નમઃ ॥
               </span>
             </div>
@@ -181,7 +179,10 @@ function RoyalKankotriHeroCard() {
               transition={{ duration: 0.4, ease: EASE }}
               className="my-auto px-2"
             >
-              <p className="font-gujarati shiny-text text-6xl font-bold leading-snug">
+              <p
+                className="font-gujarati text-6xl font-bold leading-snug"
+                style={{ color: active.accent }}
+              >
                 પધારો
               </p>
               <p
@@ -190,7 +191,10 @@ function RoyalKankotriHeroCard() {
               >
                 શુભ વિવાહ
               </p>
-              <p className="font-editorial mt-2 text-base italic text-[#fbf3ea]/85">
+              <p
+                className="font-editorial mt-2 text-base italic opacity-85"
+                style={{ color: active.text }}
+              >
                 You are warmly invited
               </p>
             </motion.div>
@@ -199,13 +203,19 @@ function RoyalKankotriHeroCard() {
             <div className="w-full">
               <div className="mb-3 flex items-center justify-between px-6">
                 <Diya delay={0} />
-                <span className="font-script text-xl text-[#e6c58f]/90">
+                <span
+                  className="font-script text-xl"
+                  style={{ color: active.accent }}
+                >
                   Shubh Vivah
                 </span>
                 <Diya delay={0.5} />
               </div>
 
-              <div className="flex items-center justify-center gap-2 border-t border-[#e6c58f]/15 pt-3">
+              <div
+                className="flex items-center justify-center gap-2 border-t pt-3"
+                style={{ borderColor: `${active.accent}25` }}
+              >
                 {HERO_PALETTES.map((p, idx) => (
                   <button
                     key={p.id}
@@ -215,10 +225,10 @@ function RoyalKankotriHeroCard() {
                     title={p.name}
                     className={`h-5 w-5 cursor-pointer rounded-full border-2 transition-transform hover:scale-110 ${
                       paletteIdx === idx
-                        ? "scale-110 border-[#e6c58f] shadow-[0_0_10px_rgba(230,197,143,0.6)]"
-                        : "border-white/30"
+                        ? "scale-110 border-[#8c5f18] shadow-md"
+                        : "border-[#8c5f18]/30"
                     }`}
-                    style={{ backgroundColor: p.bg }}
+                    style={{ backgroundColor: p.dot }}
                   />
                 ))}
               </div>
@@ -227,7 +237,7 @@ function RoyalKankotriHeroCard() {
         </motion.div>
       </motion.div>
 
-      <p className="mt-4 text-center text-xs font-medium tracking-wider text-[#e6c58f]/75 uppercase">
+      <p className="mt-4 text-center text-xs font-medium tracking-wider text-[#734912]/80 uppercase">
         Interactive Kankotri • Switch Themes Live
       </p>
     </div>
@@ -241,7 +251,7 @@ export function HeroSection() {
         {/* Soft warm glow behind the hero card */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_74%_45%,rgba(230,197,143,0.14),transparent_55%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_74%_45%,rgba(140,95,24,0.12),transparent_55%)]"
         />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -253,28 +263,28 @@ export function HeroSection() {
           >
             <motion.p
               variants={item}
-              className="font-gujarati text-sm tracking-wide text-[#e6c58f] sm:text-base"
+              className="font-gujarati text-sm font-medium tracking-wide text-[#8c5f18] sm:text-base"
             >
               ॥ શ્રી ગણેશાય નમઃ ॥
             </motion.p>
 
             <motion.p
               variants={item}
-              className="font-script mt-1 text-3xl text-[#f2a7b5]"
+              className="font-script mt-1 text-3xl text-[#8a2c3d]"
             >
               Kankotri Crafts
             </motion.p>
 
             <motion.h1
               variants={item}
-              className="font-editorial mt-3 text-4xl font-semibold leading-[1.1] tracking-tight text-[#fbf3ea] sm:text-6xl"
+              className="font-editorial mt-3 text-4xl font-semibold leading-[1.1] tracking-tight text-[#2b1e14] sm:text-6xl"
             >
               Royal Digital Kankotri for Timeless Celebrations
             </motion.h1>
 
             <motion.p
               variants={item}
-              className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-[#dfd0c0]/85 sm:text-lg lg:mx-0"
+              className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-[#5c4632] sm:text-lg lg:mx-0"
             >
               Interactive wedding websites with Gujarati artistry, royal
               typography, and fluid animation—crafted for your family’s
@@ -287,28 +297,28 @@ export function HeroSection() {
             >
               <MagneticButton
                 href="#works"
-                className="gap-2.5 rounded-full bg-gradient-to-r from-[#e6c58f] to-[#c99b52] px-7 py-3.5 text-sm font-semibold text-[#1a0912] shadow-[0_10px_30px_rgba(230,197,143,0.28)] transition-all hover:shadow-[0_14px_40px_rgba(230,197,143,0.45)]"
+                className="gap-2.5 rounded-full bg-gradient-to-r from-[#8c5f18] to-[#6e470c] px-7 py-3.5 text-sm font-semibold text-[#fffdf8] shadow-[0_10px_28px_rgba(140,95,24,0.25)] transition-all hover:shadow-[0_14px_36px_rgba(140,95,24,0.38)]"
               >
                 <Globe2 className="h-4 w-4" />
                 <span>Explore Live Works</span>
               </MagneticButton>
               <MagneticButton
                 href="#tablet-preview"
-                className="gap-2.5 rounded-full border border-[#e6c58f]/35 bg-[#28101c]/65 px-7 py-3.5 text-sm font-medium text-[#fbf3ea] transition-colors hover:border-[#e6c58f]"
+                className="gap-2.5 rounded-full border border-[#8c5f18]/35 bg-[#fdf9f1] px-7 py-3.5 text-sm font-medium text-[#2b1e14] transition-colors hover:border-[#8c5f18]"
               >
-                <Tablet className="h-4 w-4 text-[#e6c58f]" />
+                <Tablet className="h-4 w-4 text-[#8c5f18]" />
                 <span>See Tablet &amp; Mobile Preview</span>
               </MagneticButton>
             </motion.div>
 
             <motion.dl
               variants={item}
-              className="mt-12 flex justify-center gap-8 border-t border-[#e6c58f]/20 pt-6 lg:justify-start"
+              className="mt-12 flex justify-center gap-8 border-t border-[#8c5f18]/20 pt-6 lg:justify-start"
             >
               {STATS.map(([value, label]) => (
                 <div key={label} className="flex flex-col-reverse">
-                  <dt className="text-sm text-[#dfd0c0]/70">{label}</dt>
-                  <dd className="font-editorial text-3xl text-[#e6c58f]">
+                  <dt className="text-sm text-[#5c4632]">{label}</dt>
+                  <dd className="font-editorial text-3xl font-semibold text-[#8c5f18]">
                     {value}
                   </dd>
                 </div>

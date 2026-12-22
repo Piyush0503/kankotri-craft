@@ -18,13 +18,13 @@ export function ThemeDnaAndProcess() {
             transition={{ duration: 0.6 }}
             className="mb-12 text-center"
           >
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#e6c58f]">
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8c5f18]">
               Design System Architecture
             </span>
-            <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#fbf3ea] sm:text-5xl">
+            <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#2b1e14] sm:text-5xl">
               Analyzed Themes, Colors &amp; Fonts
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm text-[#dfd0c0]/80 sm:text-base">
+            <p className="mx-auto mt-4 max-w-2xl text-sm text-[#5c4632] sm:text-base">
               Every Kankotri template is engineered with culturally resonant
               royal palettes, high-contrast ivory readability, and multi-script
               typography.
@@ -44,12 +44,12 @@ export function ThemeDnaAndProcess() {
                 <SpotlightCard className="p-5">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <Palette className="h-4 w-4 text-[#e6c58f]" />
-                      <h3 className="font-editorial text-xl font-semibold text-[#fbf3ea]">
+                      <Palette className="h-4 w-4 text-[#8c5f18]" />
+                      <h3 className="font-editorial text-xl font-semibold text-[#2b1e14]">
                         {theme.name}
                       </h3>
                     </div>
-                    <span className="rounded-full border border-[#e6c58f]/25 bg-[#12070d]/70 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[#e6c58f]">
+                    <span className="rounded-full border border-[#8c5f18]/25 bg-[#f5ecdc] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[#734912]">
                       {theme.badge}
                     </span>
                   </div>
@@ -63,13 +63,13 @@ export function ThemeDnaAndProcess() {
                     ].map((sw) => (
                       <div key={sw.label} className="flex-1">
                         <div
-                          className="h-10 w-full rounded-xl border border-white/15"
+                          className="h-10 w-full rounded-xl border border-black/10"
                           style={{ backgroundColor: sw.hex }}
                         />
-                        <div className="mt-1.5 text-[10px] text-[#dfd0c0]/75">
+                        <div className="mt-1.5 text-[10px] text-[#5c4632]">
                           {sw.label}
                         </div>
-                        <code className="text-[10px] text-[#e6c58f]">
+                        <code className="text-[10px] font-medium text-[#734912]">
                           {sw.hex}
                         </code>
                       </div>
@@ -83,42 +83,42 @@ export function ThemeDnaAndProcess() {
           {/* Font Pairing Strip */}
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             <SpotlightCard className="p-6">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#e6c58f]">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#8c5f18]">
                 <Type className="h-4 w-4" />
                 <span>Editorial Display</span>
               </div>
-              <p className="font-editorial mt-3 text-3xl font-semibold text-[#fbf3ea]">
+              <p className="font-editorial mt-3 text-3xl font-semibold text-[#2b1e14]">
                 Cormorant Garamond
               </p>
-              <p className="mt-2 text-xs text-[#dfd0c0]/80">
+              <p className="mt-2 text-xs text-[#5c4632]">
                 High-contrast luxury serif for couple names, headings, and
                 ceremony titles.
               </p>
             </SpotlightCard>
 
             <SpotlightCard className="p-6">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#e6c58f]">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#8c5f18]">
                 <Sparkles className="h-4 w-4" />
                 <span>Gujarati Heritage</span>
               </div>
-              <p className="font-gujarati mt-3 text-2xl font-bold text-[#fbf3ea]">
+              <p className="font-gujarati mt-3 text-2xl font-bold text-[#2b1e14]">
                 શુભ વિવાહ • Noto Serif
               </p>
-              <p className="mt-2 text-xs text-[#dfd0c0]/80">
+              <p className="mt-2 text-xs text-[#5c4632]">
                 Crisp Gujarati script pairing from both Priya &amp; Anup and
                 Sagar Invitation repositories.
               </p>
             </SpotlightCard>
 
             <SpotlightCard className="p-6">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#e6c58f]">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#8c5f18]">
                 <Layers className="h-4 w-4" />
                 <span>Calligraphic Script</span>
               </div>
-              <p className="font-script mt-3 text-3xl text-[#e6c58f]">
+              <p className="font-script mt-3 text-3xl text-[#8c5f18]">
                 Great Vibes &amp; Jakarta
               </p>
-              <p className="mt-2 text-xs text-[#dfd0c0]/80">
+              <p className="mt-2 text-xs text-[#5c4632]">
                 Flowing wedding script paired with Plus Jakarta Sans for clean
                 UI details and timelines.
               </p>
@@ -137,10 +137,10 @@ export function ThemeDnaAndProcess() {
             transition={{ duration: 0.6 }}
             className="mb-12 text-center"
           >
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#e6c58f]">
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8c5f18]">
               From Concept to Celebration
             </span>
-            <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#fbf3ea] sm:text-5xl">
+            <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#2b1e14] sm:text-5xl">
               How We Craft Your Digital Kankotri
             </h2>
           </motion.div>
@@ -155,13 +155,13 @@ export function ThemeDnaAndProcess() {
                 transition={{ duration: 0.55, delay: idx * 0.1 }}
               >
                 <SpotlightCard className="h-full p-6">
-                  <span className="font-editorial text-4xl font-bold text-[#e6c58f]/35">
+                  <span className="font-editorial text-4xl font-bold text-[#8c5f18]/35">
                     {item.step}
                   </span>
-                  <h3 className="font-editorial mt-3 text-2xl font-semibold text-[#fbf3ea]">
+                  <h3 className="font-editorial mt-3 text-2xl font-semibold text-[#2b1e14]">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#dfd0c0]/80">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#5c4632]">
                     {item.desc}
                   </p>
                 </SpotlightCard>

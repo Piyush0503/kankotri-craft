@@ -1,17 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #12070d;
-  --bg-royal: #1d0b14;
-  --bg-card: #28101c;
-  --gold: #e6c58f;
-  --gold-deep: #b98a4e;
-  --cream: #fbf3ea;
-  --cream-soft: #dfd0c0;
-  --wine: #7a1f3d;
-  --rose: #d9738b;
-  --emerald: #0f2a24;
-  --emerald-accent: #1f5a45;
+  --bg-ivory: #f5ecdc;
+  --bg-silk: #fdf9f1;
+  --bg-sandstone: #efe3cf;
+  --bg-tint: #e6d7be;
+  --bronze: #8c5f18;
+  --bronze-deep: #6e470c;
+  --espresso: #2b1e14;
+  --umber: #5c4632;
+  --rose-deep: #8a2c3d;
 }
 
 @theme inline {
@@ -25,14 +23,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-obsidian);
-    color: var(--cream);
+    background-color: var(--bg-ivory);
+    color: var(--espresso);
     font-family: var(--font-sans), system-ui, sans-serif;
   }
 
   body {
-    background-color: var(--bg-obsidian);
-    color: var(--cream);
+    background-color: var(--bg-ivory);
+    color: var(--espresso);
   }
 }
 
@@ -49,10 +47,10 @@
 }
 
 .glass-panel {
-  background: rgba(34, 13, 24, 0.72);
+  background: rgba(253, 249, 241, 0.84);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(230, 197, 143, 0.16);
+  border: 1px solid rgba(140, 95, 24, 0.22);
 }
 
 .diamond-rule {
@@ -67,14 +65,13 @@
   content: "";
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(230, 197, 143, 0.55));
+  background: linear-gradient(90deg, transparent, rgba(140, 95, 24, 0.45));
 }
 
 .diamond-rule::after {
   transform: scaleX(-1);
 }
 
-/* React Bits ShinyText animation */
 @keyframes shiny-sweep {
   0% {
     background-position: 120% 0;
@@ -87,9 +84,9 @@
 .shiny-text {
   background: linear-gradient(
     110deg,
-    rgba(230, 197, 143, 0.65) 35%,
-    #fff7e8 50%,
-    rgba(230, 197, 143, 0.65) 65%
+    #6e470c 35%,
+    #c9943b 50%,
+    #6e470c 65%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -98,7 +95,6 @@
   animation: shiny-sweep 4.5s ease-in-out infinite;
 }
 
-/* Infinite marquee for testimonials */
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0%);
@@ -118,7 +114,6 @@
   animation-play-state: paused;
 }
 
-/* Subtle heritage mandala rotation */
 @keyframes slow-spin {
   from {
     transform: rotate(0deg);
@@ -132,20 +127,19 @@
   animation: slow-spin 48s linear infinite;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #12070d;
+  background: #f5ecdc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(230, 197, 143, 0.25);
+  background: rgba(140, 95, 24, 0.28);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(230, 197, 143, 0.45);
+  background: rgba(140, 95, 24, 0.5);
 }

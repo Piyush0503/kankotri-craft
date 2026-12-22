@@ -19,7 +19,7 @@ export default function Home() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#12070d] text-[#fbf3ea]">
+      <div className="relative min-h-screen bg-[#f5ecdc] text-[#2b1e14]">
         <ScrollProgress />
         <AuroraBackground />
         <Header />
