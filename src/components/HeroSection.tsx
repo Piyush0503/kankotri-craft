@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowDownRight, Tablet, Sparkles, Globe2 } from "lucide-react";
+import { ArrowDownRight, Tablet, Globe2 } from "lucide-react";
 import { BlurText } from "@/components/react-bits/BlurText";
 import { MagneticButton } from "@/components/react-bits/MagneticButton";
 import { CountUp } from "@/components/react-bits/CountUp";
@@ -38,31 +38,23 @@ export function HeroSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 text-center sm:px-6">
-        {/* Shiny React Bits badge */}
+        {/* Centered Gujarati Blessing & Brand Name */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#e6c58f]/30 bg-[#28101c]/75 px-4 py-1.5 backdrop-blur-md"
+          className="mb-5 flex flex-col items-center justify-center text-center"
         >
-          <Sparkles className="h-3.5 w-3.5 text-[#e6c58f]" />
-          <span className="shiny-text text-xs font-semibold uppercase tracking-[0.2em]">
-            Global Digital Kankotri Studio
+          <span className="font-gujarati text-lg font-medium tracking-wide text-[#e6c58f] sm:text-xl">
+            ॥ શ્રી ગણેશાય નમઃ ॥
           </span>
-        </motion.div>
-
-        {/* Gujarati & Script Heritage Accent */}
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-gujarati mb-3 text-base text-[#e6c58f]/90 sm:text-lg"
-        >
-          શ્રી ગણેશાય નમઃ &nbsp;•&nbsp;{" "}
-          <span className="font-script text-2xl text-[#f2a7b5] sm:text-3xl">
+          <span className="shiny-text font-editorial mt-2 text-lg font-semibold uppercase tracking-[0.28em] sm:text-xl">
+            Kankotri Crafts
+          </span>
+          <span className="font-script mt-1 text-2xl text-[#f2a7b5] sm:text-3xl">
             Bespoke Wedding Stories
           </span>
-        </motion.p>
+        </motion.div>
 
         {/* Main Editorial Headline with BlurText */}
         <h1 className="font-editorial mx-auto max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-[#fbf3ea] sm:text-6xl lg:text-7xl">

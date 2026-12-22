@@ -45,7 +45,7 @@ const notoSansGujarati = Noto_Sans_Gujarati({
 });
 
 export const metadata: Metadata = {
-  title: "Kankotri Craft — Global Digital Wedding Invitation Studio",
+  title: "Kankotri Crafts — Digital Wedding Invitation Studio",
   description:
     "Bespoke animated digital Kankotri & luxury Indian wedding invitation websites crafted with royal palettes, fluid animations, and heritage artistry. Explore live templates for Priya & Anup and Sagar Invitation.",
 };

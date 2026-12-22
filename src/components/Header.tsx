@@ -54,10 +54,10 @@ export function Header() {
           </div>
           <div className="leading-tight">
             <span className="font-editorial block text-lg font-semibold tracking-wide text-[#fbf3ea]">
-              Kankotri<span className="text-[#e6c58f]">Craft</span>
+              Kankotri <span className="text-[#e6c58f]">Crafts</span>
             </span>
             <span className="font-gujarati block text-[10px] tracking-wider text-[#e6c58f]/80">
-              શુભ વિવાહ • GLOBAL STUDIO
+              શ્રી ગણેશાય નમઃ • શુભ વિવાહ
             </span>
           </div>
         </a>

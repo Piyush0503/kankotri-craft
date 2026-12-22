@@ -47,7 +47,7 @@ export function FooterSection() {
             </MagneticButton>
 
             <MagneticButton
-              href="mailto:hello@kankotricraft.studio?subject=Digital%20Kankotri%20Inquiry"
+              href="mailto:hello@kankotricrafts.studio?subject=Digital%20Kankotri%20Inquiry"
               className="gap-2 rounded-full border border-[#e6c58f]/35 bg-[#12070d]/70 px-7 py-3.5 text-sm font-medium text-[#fbf3ea] hover:border-[#e6c58f]/70"
             >
               <Mail className="h-4 w-4 text-[#e6c58f]" />
@@ -60,7 +60,7 @@ export function FooterSection() {
         <div className="grid gap-10 border-b border-[#e6c58f]/12 pb-12 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <div className="font-editorial text-2xl font-semibold text-[#fbf3ea]">
-              Kankotri<span className="text-[#e6c58f]">Craft</span>
+              Kankotri <span className="text-[#e6c58f]">Crafts</span>
             </div>
             <p className="font-gujarati mt-1 text-xs text-[#e6c58f]/85">
               શુભમ ભવતુ • ડિજિટલ કંકોત્રી સ્ટુડિયો
@@ -135,7 +135,7 @@ export function FooterSection() {
 
         <div className="mt-8 flex flex-col items-center justify-between gap-3 text-xs text-[#dfd0c0]/60 sm:flex-row">
           <span>
-            © 2026 KankotriCraft Global Studio. All rights reserved.
+            © 2026 Kankotri Crafts. All rights reserved.
           </span>
           <span>
             Design &amp; Developed by{" "}
