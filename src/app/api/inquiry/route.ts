@@ -2,7 +2,13 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { getMongoDatabase } from "@/lib/mongodb";
 
-const TARGET_EMAIL = process.env.GMAIL_USER || "piyushpatan2003@gmail.com";
+const SMTP_HOST = process.env.SMTP_HOST || "smtp.gmail.com";
+const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
+const SMTP_USER =
+  process.env.SMTP_USER || process.env.GMAIL_USER || "piyushpatan2003@gmail.com";
+const SMTP_PASS =
+  process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || "";
+const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || SMTP_USER;
 
 function escapeHtml(value: string): string {
   return value
@@ -20,26 +26,25 @@ async function sendViaNodemailer(payload: {
   theme: string;
   message: string;
 }): Promise<{ sent: boolean; error?: string }> {
-  const appPassword = process.env.GMAIL_APP_PASSWORD;
-  if (!appPassword) {
+  if (!SMTP_PASS) {
     return {
       sent: false,
-      error: "GMAIL_APP_PASSWORD is not configured in .env.local.",
+      error: "SMTP_PASS (or GMAIL_APP_PASSWORD) is not configured in .env.local.",
     };
   }
 
   const { name, email, eventDate, theme, message } = payload;
 
   const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
+    host: SMTP_HOST,
+    port: SMTP_PORT,
+    secure: SMTP_PORT === 465,
     connectionTimeout: 8000,
     greetingTimeout: 8000,
     socketTimeout: 10000,
     auth: {
-      user: TARGET_EMAIL,
-      pass: appPassword,
+      user: SMTP_USER,
+      pass: SMTP_PASS,
     },
   });
 
@@ -50,8 +55,8 @@ async function sendViaNodemailer(payload: {
   const safeMessage = escapeHtml(message).replaceAll("\n", "<br />");
 
   await transporter.sendMail({
-    from: `"Kankotri Crafts Studio" <${TARGET_EMAIL}>`,
-    to: TARGET_EMAIL,
+    from: `"Kankotri Crafts Studio" <${SMTP_USER}>`,
+    to: NOTIFY_EMAIL,
     replyTo: email || undefined,
     subject: `New Kankotri Crafts Inquiry — ${name}`,
     text: [
