@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KankotriCraft — Global Digital Wedding Invitation Studio
+
+**શ્રી ગણેશાય નમઃ • શુભ વિવાહ**
+
+A luxury global showcase website for bespoke digital **Kankotri** (Indian wedding invitation) experiences. Designed with royal heritage color palettes, multi-script typography, fluid animations, and interactive tablet/mobile previews.
+
+---
+
+## Live Concept Works Featured
+
+- **Priya & Anupkumar** — [priya-anup-wedding-card.vercel.app](https://priya-anup-wedding-card.vercel.app/)
+  - *Theme:* Royal Wine & Warm Paper (`#2a0e1b`, `#7a1f3d`, `#d9738b`, `#e6c58f`, `#fbf3ea`)
+  - *Typography:* `Noto Serif Gujarati`, `Noto Sans Gujarati`
+- **Sagar Royal Heritage** — [sagar-invitation.vercel.app](https://sagar-invitation.vercel.app/)
+  - *Theme:* Royal Emerald & Gold (`#0f2a24`, `#17382f`, `#e6c27a`, `#f6f1e4`, `#f2a7b5`) + 8 switchable heritage palettes
+  - *Typography:* `Great Vibes`, `Noto Serif Gujarati`, `Noto Sans Gujarati`
+
+---
+
+## Key Highlights
+
+- **Floating Glassmorphic Header** with smooth active-section indicator and mobile drawer
+- **Editorial Hero Section** with animated headline, rotating heritage mandala, and studio counters
+- **Live Work Showcase** with 3D tilt cards, cursor spotlight glow, analyzed color swatches, and typography badges
+- **Interactive Tablet & Mobile Preview** with live theme switching, sound toggle, and live iframe mode
+- **Theme DNA & 4-Step Craft Process** showcasing color combinations and font pairings
+- **Client Reviews Marquee** featuring testimonials from families worldwide
+- **Custom Commission Footer** with WhatsApp & Email inquiry links
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Design & Developed by **Piyush Prajapati**
