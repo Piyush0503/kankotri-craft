@@ -13,6 +13,7 @@ import { Globe2, Tablet } from "lucide-react";
 import { MagneticButton } from "@/components/react-bits/MagneticButton";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const DOOR_EASE = [0.6, 0, 0.2, 1] as const;
 
 const list: Variants = {
   hidden: {},
@@ -30,117 +31,7 @@ const STATS = [
   ["100%", "Tablet & Mobile Ready"],
 ];
 
-/* Marigold strands that hang along the arch and sway like pendulums */
-function Toran() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-30"
-      style={{ transform: "translateZ(60px)" }}
-    >
-      {Array.from({ length: 11 }).map((_, i) => {
-        const t = 0.06 + i * 0.088;
-        const top = (0.5 - Math.sqrt(0.25 - (t - 0.5) ** 2)) * (3 / 4.3) * 100;
-        const swing = 2.5 + (i % 3) * 1.2;
-        return (
-          <div
-            key={i}
-            className="absolute -translate-x-1/2"
-            style={{ left: `${t * 100}%`, top: `${top.toFixed(2)}%` }}
-          >
-            <motion.div
-              className="flex origin-top flex-col items-center"
-              animate={{ rotate: [-swing, swing] }}
-              transition={{
-                duration: 2.1 + (i % 4) * 0.25,
-                delay: i * 0.12,
-                repeat: Infinity,
-                repeatType: "mirror",
-                ease: "easeInOut",
-              }}
-            >
-              {Array.from({ length: i % 2 ? 2 : 3 }).map((_, j) => (
-                <span
-                  key={j}
-                  className="-mt-0.5 h-3.5 w-3.5 rounded-full shadow-md"
-                  style={{
-                    background:
-                      j % 2
-                        ? "radial-gradient(circle at 35% 30%,#ffe08a,#e3a321)"
-                        : "radial-gradient(circle at 35% 30%,#ffb84d,#d96a12)",
-                  }}
-                />
-              ))}
-              <span className="h-3.5 w-2 rounded-b-full bg-[#3f6b3d]" />
-            </motion.div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-/* Rose petals drifting down inside the card */
-function Petals() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-t-[180px] rounded-b-2xl"
-    >
-      {Array.from({ length: 12 }).map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute inset-y-0 w-3"
-          style={{ left: `${(i * 37 + 8) % 92}%` }}
-          initial={{ y: "-10%", opacity: 0 }}
-          animate={{ y: "105%", opacity: [0, 0.85, 0.85, 0] }}
-          transition={{
-            duration: 7.5 + (i % 5),
-            delay: i * 0.65,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        >
-          <motion.span
-            className="block h-2.5 w-3 rounded-[100%_0_100%_0] bg-[#d9546e]"
-            animate={{ x: [-10, 10], rotate: [0, 160], rotateX: [0, 70] }}
-            transition={{
-              duration: 2.2 + (i % 3) * 0.4,
-              repeat: Infinity,
-              repeatType: "mirror",
-              ease: "easeInOut",
-            }}
-          />
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
-/* Oil lamp with a flickering flame */
-function Diya({ delay }: { delay: number }) {
-  return (
-    <span aria-hidden="true" className="flex flex-col items-center">
-      <motion.span
-        className="h-5 w-3 origin-bottom rounded-[50%_50%_50%_50%/65%_65%_35%_35%] bg-gradient-to-t from-[#e8641a] to-[#ffd45c] shadow-[0_0_18px_6px_rgba(255,170,50,0.45)]"
-        animate={{
-          scaleY: [1, 1.18, 0.92, 1.1, 1],
-          scaleX: [1, 0.9, 1.06, 0.95, 1],
-          rotate: [0, -4, 3, -2, 0],
-        }}
-        transition={{
-          duration: 1.3,
-          delay,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
-      <span className="h-3 w-9 rounded-b-full bg-gradient-to-b from-[#b5622f] to-[#7a3a1c]" />
-    </span>
-  );
-}
-
-function InvitationCard() {
+function RoyalDoorCard() {
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
   const x = useMotionValue(0);
@@ -149,199 +40,175 @@ function InvitationCard() {
   const rotateX = useSpring(y, { stiffness: 75, damping: 18 });
 
   useEffect(() => {
-    const t = setTimeout(() => setOpen(true), 750);
+    const t = setTimeout(() => setOpen(true), 800);
     return () => clearTimeout(t);
   }, []);
 
   function tilt(e: PointerEvent<HTMLDivElement>) {
     if (reduce || e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
-    x.set(((e.clientX - r.left) / r.width - 0.5) * 9);
-    y.set(-((e.clientY - r.top) / r.height - 0.5) * 7);
+    x.set(((e.clientX - r.left) / r.width - 0.5) * 7);
+    y.set(-((e.clientY - r.top) / r.height - 0.5) * 5);
   }
 
   return (
     <div
-      className="mx-auto w-full max-w-[360px] px-4"
-      style={{ perspective: 1500 }}
+      className="mx-auto w-full max-w-[420px] px-2"
+      style={{ perspective: 1400 }}
     >
       <motion.div
-        animate={{ y: [0, -6] }}
-        transition={{
-          duration: 3.8,
-          repeat: Infinity,
-          repeatType: "mirror",
-          ease: "easeInOut",
+        onPointerMove={tilt}
+        onPointerLeave={() => {
+          x.set(0);
+          y.set(0);
         }}
+        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+        className="relative"
       >
+        {/* Seamless edge-blended Royal Door Scene */}
         <motion.div
-          onPointerMove={tilt}
-          onPointerLeave={() => {
-            x.set(0);
-            y.set(0);
+          animate={{ scale: open ? 1.03 : 1 }}
+          transition={{ duration: 2.6, ease: DOOR_EASE }}
+          style={{
+            WebkitMaskImage:
+              "radial-gradient(ellipse 88% 90% at 50% 50%, #000 68%, transparent 100%)",
+            maskImage:
+              "radial-gradient(ellipse 88% 90% at 50% 50%, #000 68%, transparent 100%)",
           }}
-          style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-          className="relative aspect-[3/4.3]"
+          className="relative aspect-[536/572] w-full overflow-hidden rounded-3xl"
         >
-          {/* Outer Jharokha Arch Frame */}
-          <div className="pointer-events-none absolute -inset-1.5 z-0 rounded-t-[188px] rounded-b-[22px] border border-[#e6c58f]/35 bg-gradient-to-b from-[#3d1828] to-[#1a0912] shadow-[0_32px_75px_rgba(0,0,0,0.65)]" />
+          {/* Outer Haveli Arch Photo (transparently blended into #12070d) */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/royal-door.jpg"
+            alt="Royal Haveli Doorway"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover select-none"
+          />
 
-          <Toran />
+          {/* Subtle royal plum tint on outer edges to match theme */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_52%,transparent_52%,rgba(18,7,13,0.55)_100%)]"
+          />
 
-          {/* Inside of the invitation */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-t-[180px] rounded-b-2xl bg-[#fbf3ea] px-6 text-center text-[#5a1730] shadow-inner">
-            <div className="absolute inset-3 rounded-t-[170px] rounded-b-xl border border-[#c99b52]/65" />
-            <div className="absolute inset-4.5 rounded-t-[162px] rounded-b-lg border border-[#c99b52]/25" />
-
-            {/* Ambient shadow cast by doors when closed */}
-            <motion.div
-              aria-hidden="true"
-              animate={{ opacity: open ? 0 : 0.65 }}
-              transition={{ duration: 1.1, ease: EASE }}
-              className="pointer-events-none absolute inset-0 bg-[#12070d]"
-            />
-
-            <motion.div
-              variants={list}
-              initial="hidden"
-              animate={open ? "show" : "hidden"}
-              className="relative z-10 flex flex-col items-center gap-2.5 pb-10"
-            >
-              <motion.span variants={item} className="font-gujarati text-sm font-medium text-[#7a1f3d]">
-                ॥ શ્રી ગણેશાય નમઃ ॥
-              </motion.span>
-              <motion.span
-                variants={{
-                  hidden: { clipPath: "inset(-20% 110% -20% -10%)", opacity: 0.3 },
-                  show: {
-                    clipPath: "inset(-20% -10% -20% -10%)",
-                    opacity: 1,
-                    transition: { duration: 1.6, ease: EASE },
-                  },
-                }}
-                className="font-gujarati px-3 py-1 text-6xl font-semibold leading-snug text-[#5a1730]"
-              >
-                પધારો
-              </motion.span>
-              <motion.span variants={item} className="font-gujarati text-lg font-medium text-[#7a1f3d]">
-                શુભ વિવાહ
-              </motion.span>
-              <motion.span
-                variants={item}
-                className="font-editorial text-sm italic text-[#5a1730]/75"
-              >
-                You are warmly invited
-              </motion.span>
-            </motion.div>
-          </div>
-
-          {open && !reduce && <Petals />}
-
-          {/* Brass Diyas at bottom of inner card */}
-          <div className="pointer-events-none absolute inset-x-12 bottom-7 z-10 flex justify-between">
-            <Diya delay={0} />
-            <Diya delay={0.45} />
-          </div>
-
-          {/* Two 3D Haveli Doors with realistic front & inner back faces */}
+          {/* Interactive Doorway Cutout */}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close the invitation" : "Open the invitation"}
-            className="absolute inset-0 z-20 cursor-pointer rounded-t-[180px] rounded-b-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e6c58f]"
-            style={{ transformStyle: "preserve-3d" }}
+            aria-label={open ? "Close the door" : "Open the door"}
+            aria-pressed={open}
+            style={{
+              left: "19.590%",
+              top: "25.874%",
+              width: "60.821%",
+              height: "65.559%",
+              perspective: "900px",
+            }}
+            className="absolute cursor-pointer border-0 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-[#e6c58f]"
           >
-            {(["left", "right"] as const).map((side) => {
-              const left = side === "left";
-              return (
-                <motion.span
-                  key={side}
-                  initial={false}
-                  animate={{
-                    rotateY: open ? (left ? -122 : 122) : 0,
-                  }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 42,
-                    damping: 14,
-                    mass: 1.15,
-                  }}
-                  style={{
-                    transformOrigin: side,
-                    transformStyle: "preserve-3d",
-                  }}
-                  className={`absolute inset-y-0 w-1/2 ${
-                    left ? "left-0" : "right-0"
-                  }`}
-                >
-                  {/* Front Carved Emerald Haveli Door Face */}
-                  <span
-                    style={{ backfaceVisibility: "hidden" }}
-                    className={`absolute inset-0 border border-[#e6c58f]/60 shadow-[inset_0_0_24px_rgba(0,0,0,0.55),0_12px_28px_rgba(0,0,0,0.45)] ${
-                      left
-                        ? "rounded-tl-[180px] rounded-bl-2xl bg-gradient-to-br from-[#1d5446] via-[#133b31] to-[#0a231d]"
-                        : "rounded-tr-[180px] rounded-br-2xl bg-gradient-to-bl from-[#1d5446] via-[#133b31] to-[#0a231d]"
-                    }`}
-                  >
-                    {/* Inner Gold Filigree Arch Trim */}
-                    <span
-                      className={`absolute inset-3 border border-[#e6c58f]/45 ${
-                        left
-                          ? "rounded-tl-[168px] rounded-bl-xl"
-                          : "rounded-tr-[168px] rounded-br-xl"
-                      }`}
-                    />
-                    {/* Carved Lower Panel */}
-                    <span
-                      className={`absolute bottom-6 h-24 border border-[#e6c58f]/25 bg-black/15 ${
-                        left ? "right-4 left-5 rounded-bl-lg" : "right-5 left-4 rounded-br-lg"
-                      }`}
-                    />
-                    {/* Center Seam Highlight */}
-                    <span
-                      className={`absolute inset-y-0 w-[2px] bg-gradient-to-b from-transparent via-[#e6c58f]/50 to-transparent ${
-                        left ? "right-0" : "left-0"
-                      }`}
-                    />
-                    {/* Brass Ring Knocker */}
-                    <span
-                      className={`absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#e6c58f]/60 bg-[#2b1a10]/60 shadow-[0_4px_12px_rgba(0,0,0,0.6)] ${
-                        left ? "right-3" : "left-3"
-                      }`}
-                    >
-                      <span className="h-6 w-6 rounded-full border-[3px] border-[#e6c58f] shadow-inner" />
-                    </span>
-                  </span>
+            {/* Inside Warm Ivory & Gold Invitation */}
+            <span
+              style={{
+                background:
+                  "radial-gradient(ellipse at 50% 52%, #fbf3ea 0%, #e6c58f 52%, #431a2e 100%)",
+              }}
+              className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 text-center text-[#5a1730]"
+            >
+              <motion.span
+                initial={false}
+                animate={{
+                  opacity: open ? 1 : 0,
+                  y: open ? 0 : 12,
+                  scale: open ? 1 : 0.94,
+                }}
+                transition={{
+                  duration: 0.9,
+                  delay: open ? 0.9 : 0,
+                  ease: EASE,
+                }}
+                className="font-gujarati text-xs font-semibold tracking-wide text-[#7a1f3d] sm:text-sm"
+              >
+                ॥ શ્રી ગણેશાય નમઃ ॥
+              </motion.span>
 
-                  {/* Back Face of Door (Visible when swung open past 90deg) */}
-                  <span
-                    style={{
-                      backfaceVisibility: "hidden",
-                      transform: "rotateY(180deg)",
-                    }}
-                    className={`absolute inset-0 border border-[#e6c58f]/40 bg-gradient-to-b from-[#3d1727] to-[#210b14] shadow-inner ${
-                      left
-                        ? "rounded-tr-[180px] rounded-br-2xl"
-                        : "rounded-tl-[180px] rounded-bl-2xl"
-                    }`}
-                  >
-                    <span
-                      className={`absolute inset-3 border border-[#e6c58f]/25 ${
-                        left
-                          ? "rounded-tr-[168px] rounded-br-xl"
-                          : "rounded-tl-[168px] rounded-bl-xl"
-                      }`}
-                    />
-                  </span>
-                </motion.span>
-              );
-            })}
+              <motion.b
+                initial={false}
+                animate={{
+                  opacity: open ? 1 : 0,
+                  y: open ? 0 : 16,
+                  scale: open ? 1 : 0.94,
+                }}
+                transition={{
+                  duration: 1.1,
+                  delay: open ? 1.1 : 0,
+                  ease: EASE,
+                }}
+                className="font-gujarati text-4xl font-bold leading-tight text-[#5a1730] sm:text-5xl"
+              >
+                પધારો
+              </motion.b>
+
+              <motion.span
+                initial={false}
+                animate={{
+                  opacity: open ? 1 : 0,
+                  y: open ? 0 : 14,
+                  scale: open ? 1 : 0.95,
+                }}
+                transition={{
+                  duration: 1.1,
+                  delay: open ? 1.25 : 0,
+                  ease: EASE,
+                }}
+                className="font-editorial text-sm font-medium italic text-[#431a2e] sm:text-base"
+              >
+                You are warmly invited
+              </motion.span>
+            </span>
+
+            {/* Left Real-Photo Door Leaf */}
+            <motion.span
+              initial={false}
+              animate={{
+                rotateY: open ? 78 : 0,
+                filter: open ? "brightness(0.55)" : "brightness(1)",
+              }}
+              transition={{ duration: 2.2, ease: DOOR_EASE }}
+              style={{
+                left: "0.000%",
+                width: "49.847%",
+                backgroundImage: "url(/images/royal-door.jpg)",
+                backgroundSize: "329.846% 152.533%",
+                backgroundPosition: "28.112% 75.127%",
+                transformOrigin: "left center",
+              }}
+              className="absolute top-0 h-full bg-no-repeat"
+            />
+
+            {/* Right Real-Photo Door Leaf */}
+            <motion.span
+              initial={false}
+              animate={{
+                rotateY: open ? -78 : 0,
+                filter: open ? "brightness(0.55)" : "brightness(1)",
+              }}
+              transition={{ duration: 2.2, ease: DOOR_EASE }}
+              style={{
+                left: "49.847%",
+                width: "50.153%",
+                backgroundImage: "url(/images/royal-door.jpg)",
+                backgroundSize: "327.829% 152.533%",
+                backgroundPosition: "71.812% 75.127%",
+                transformOrigin: "right center",
+              }}
+              className="absolute top-0 h-full bg-no-repeat"
+            />
           </button>
         </motion.div>
       </motion.div>
 
-      <p className="mt-5 text-center text-xs font-medium tracking-wider text-[#e6c58f]/80 uppercase">
-        Tap the Haveli Doors to {open ? "Close" : "Open"}
+      <p className="mt-3 text-center text-xs font-medium tracking-wider text-[#e6c58f]/75 uppercase">
+        Tap the door to {open ? "close" : "open"} it
       </p>
     </div>
   );
@@ -351,13 +218,13 @@ export function HeroSection() {
   return (
     <MotionConfig reducedMotion="user">
       <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40">
-        {/* Soft warm glow behind the card */}
+        {/* Soft warm glow behind the door */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_40%,rgba(230,197,143,0.16),transparent_55%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_74%_45%,rgba(230,197,143,0.16),transparent_55%)]"
         />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div
             variants={list}
             initial="hidden"
@@ -429,7 +296,7 @@ export function HeroSection() {
             </motion.dl>
           </motion.div>
 
-          <InvitationCard />
+          <RoyalDoorCard />
         </div>
       </section>
     </MotionConfig>
