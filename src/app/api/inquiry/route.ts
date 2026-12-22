@@ -28,13 +28,77 @@ export async function POST(request: Request) {
       );
     }
 
+    // 1. Web3Forms over HTTPS (port 443 — works even when SMTP ports are blocked)
+    const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY;
+    if (web3FormsKey) {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          subject: `New Kankotri Crafts Inquiry — ${name}`,
+          from_name: "Kankotri Crafts Studio",
+          replyto: email || undefined,
+          name,
+          email: email || "Not provided",
+          wedding_date: eventDate || "Flexible",
+          preferred_theme: theme || "Not specified",
+          message,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        return NextResponse.json(
+          { ok: false, error: data?.message || "Failed to send inquiry." },
+          { status: 502 }
+        );
+      }
+
+      return NextResponse.json({ ok: true });
+    }
+
+    // 2. Resend over HTTPS (port 443)
+    const resendKey = process.env.RESEND_API_KEY;
+    if (resendKey) {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${resendKey}`,
+        },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({
+          from: "Kankotri Crafts <onboarding@resend.dev>",
+          to: [TARGET_EMAIL],
+          reply_to: email || undefined,
+          subject: `New Kankotri Crafts Inquiry — ${name}`,
+          text: `Name: ${name}\nClient Email: ${email || "Not provided"}\nWedding Date: ${eventDate || "Flexible"}\nPreferred Theme: ${theme || "Not specified"}\n\nMessage:\n${message}`,
+        }),
+      });
+
+      if (!res.ok) {
+        return NextResponse.json(
+          { ok: false, error: "Failed to send inquiry via Resend." },
+          { status: 502 }
+        );
+      }
+
+      return NextResponse.json({ ok: true });
+    }
+
+    // 3. Gmail SMTP fallback (requires outbound port 465)
     const appPassword = process.env.GMAIL_APP_PASSWORD;
     if (!appPassword) {
       return NextResponse.json(
         {
           ok: false,
           error:
-            "Email service is not configured yet. Please set GMAIL_APP_PASSWORD in .env.local.",
+            "Email service is not configured yet. Set WEB3FORMS_ACCESS_KEY (recommended) or GMAIL_APP_PASSWORD in .env.local.",
         },
         { status: 503 }
       );
@@ -94,6 +158,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Inquiry email error:", err);
+    const code = (err as { code?: string })?.code;
+    if (code === "ETIMEDOUT" || code === "ECONNREFUSED") {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Outbound SMTP is blocked on this network. Add WEB3FORMS_ACCESS_KEY to .env.local to send over HTTPS.",
+        },
+        { status: 502 }
+      );
+    }
     return NextResponse.json(
       { ok: false, error: "Unable to send inquiry right now. Please try again." },
       { status: 500 }
