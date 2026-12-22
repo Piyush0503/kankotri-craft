@@ -40,7 +40,7 @@ function RoyalDoorCard() {
   const rotateX = useSpring(y, { stiffness: 75, damping: 18 });
 
   useEffect(() => {
-    const t = setTimeout(() => setOpen(true), 800);
+    const t = setTimeout(() => setOpen(true), 750);
     return () => clearTimeout(t);
   }, []);
 
@@ -53,7 +53,7 @@ function RoyalDoorCard() {
 
   return (
     <div
-      className="mx-auto w-full max-w-[420px] px-2"
+      className="mx-auto w-full max-w-[360px] px-2"
       style={{ perspective: 1400 }}
     >
       <motion.div
@@ -65,11 +65,11 @@ function RoyalDoorCard() {
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className="relative"
       >
-        {/* Pure Carved Double-Door Frame (no outer tile/wall background) */}
+        {/* Royal Plum & Gold Arched Doorway Frame */}
         <motion.div
-          animate={{ scale: open ? 1.03 : 1 }}
-          transition={{ duration: 2.4, ease: DOOR_EASE }}
-          className="relative mx-auto aspect-[326/375] w-full max-w-[350px] overflow-hidden rounded-2xl border-2 border-[#e6c58f]/45 bg-[#1a0912] shadow-[0_32px_90px_rgba(0,0,0,0.75),0_0_50px_rgba(122,31,61,0.28)]"
+          animate={{ scale: open ? 1.02 : 1 }}
+          transition={{ duration: 2.2, ease: DOOR_EASE }}
+          className="relative mx-auto aspect-[326/375] w-full overflow-hidden rounded-t-[160px] rounded-b-2xl border border-[#e6c58f]/40 bg-[#12070d] p-1.5 shadow-[0_32px_90px_rgba(0,0,0,0.8),0_0_60px_rgba(122,31,61,0.3)]"
         >
           {/* Interactive Doorway */}
           <button
@@ -77,30 +77,36 @@ function RoyalDoorCard() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close the door" : "Open the door"}
             aria-pressed={open}
-            style={{ perspective: "900px" }}
-            className="relative h-full w-full cursor-pointer border-0 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-[#e6c58f]"
+            style={{ perspective: "1100px" }}
+            className="relative h-full w-full cursor-pointer overflow-hidden rounded-t-[152px] rounded-b-xl border border-[#e6c58f]/25 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-[#e6c58f]"
           >
-            {/* Inside Warm Ivory & Gold Invitation */}
+            {/* Inside Royal Plum & Gold Sanctuary (Synced with Site Theme) */}
             <span
               style={{
                 background:
-                  "radial-gradient(ellipse at 50% 52%, #fbf3ea 0%, #e6c58f 52%, #431a2e 100%)",
+                  "radial-gradient(ellipse at 50% 48%, #4d1b33 0%, #260c19 58%, #12070d 100%)",
               }}
-              className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 text-center text-[#5a1730]"
+              className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-10 text-center"
             >
+              {/* Inner Gold Arch Hairline */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-3 rounded-t-[140px] rounded-b-lg border border-[#e6c58f]/30"
+              />
+
               <motion.span
                 initial={false}
                 animate={{
                   opacity: open ? 1 : 0,
-                  y: open ? 0 : 12,
+                  y: open ? 0 : 10,
                   scale: open ? 1 : 0.94,
                 }}
                 transition={{
-                  duration: 0.9,
-                  delay: open ? 0.9 : 0,
+                  duration: 0.85,
+                  delay: open ? 0.75 : 0,
                   ease: EASE,
                 }}
-                className="font-gujarati text-xs font-semibold tracking-wide text-[#7a1f3d] sm:text-sm"
+                className="font-gujarati relative z-10 text-xs font-medium tracking-wide text-[#e6c58f] sm:text-sm"
               >
                 ॥ શ્રી ગણેશાય નમઃ ॥
               </motion.span>
@@ -109,15 +115,15 @@ function RoyalDoorCard() {
                 initial={false}
                 animate={{
                   opacity: open ? 1 : 0,
-                  y: open ? 0 : 16,
+                  y: open ? 0 : 14,
                   scale: open ? 1 : 0.94,
                 }}
                 transition={{
-                  duration: 1.1,
-                  delay: open ? 1.1 : 0,
+                  duration: 1.0,
+                  delay: open ? 0.95 : 0,
                   ease: EASE,
                 }}
-                className="font-gujarati text-4xl font-bold leading-tight text-[#5a1730] sm:text-5xl"
+                className="font-gujarati shiny-text relative z-10 text-4xl font-bold leading-tight sm:text-5xl"
               >
                 પધારો
               </motion.b>
@@ -126,28 +132,30 @@ function RoyalDoorCard() {
                 initial={false}
                 animate={{
                   opacity: open ? 1 : 0,
-                  y: open ? 0 : 14,
+                  y: open ? 0 : 12,
                   scale: open ? 1 : 0.95,
                 }}
                 transition={{
-                  duration: 1.1,
-                  delay: open ? 1.25 : 0,
+                  duration: 1.0,
+                  delay: open ? 1.1 : 0,
                   ease: EASE,
                 }}
-                className="font-editorial text-sm font-medium italic text-[#431a2e] sm:text-base"
+                className="font-editorial relative z-10 text-sm italic text-[#fbf3ea]/90 sm:text-base"
               >
                 You are warmly invited
               </motion.span>
             </span>
 
-            {/* Left Real-Photo Door Leaf */}
+            {/* Left Carved Door Leaf (Color-graded to Royal Plum Rosewood) */}
             <motion.span
               initial={false}
               animate={{
-                rotateY: open ? 78 : 0,
-                filter: open ? "brightness(0.55)" : "brightness(1)",
+                rotateY: open ? 96 : 0,
+                filter: open
+                  ? "sepia(0.28) hue-rotate(-38deg) saturate(0.85) brightness(0.48) contrast(1.08)"
+                  : "sepia(0.28) hue-rotate(-38deg) saturate(0.85) brightness(0.76) contrast(1.08)",
               }}
-              transition={{ duration: 2.2, ease: DOOR_EASE }}
+              transition={{ duration: 2.0, ease: DOOR_EASE }}
               style={{
                 left: "0.000%",
                 width: "49.847%",
@@ -156,17 +164,19 @@ function RoyalDoorCard() {
                 backgroundPosition: "28.112% 75.127%",
                 transformOrigin: "left center",
               }}
-              className="absolute top-0 h-full bg-no-repeat"
+              className="absolute top-0 h-full bg-no-repeat shadow-[inset_-8px_0_20px_rgba(18,7,13,0.65)]"
             />
 
-            {/* Right Real-Photo Door Leaf */}
+            {/* Right Carved Door Leaf (Color-graded to Royal Plum Rosewood) */}
             <motion.span
               initial={false}
               animate={{
-                rotateY: open ? -78 : 0,
-                filter: open ? "brightness(0.55)" : "brightness(1)",
+                rotateY: open ? -96 : 0,
+                filter: open
+                  ? "sepia(0.28) hue-rotate(-38deg) saturate(0.85) brightness(0.48) contrast(1.08)"
+                  : "sepia(0.28) hue-rotate(-38deg) saturate(0.85) brightness(0.76) contrast(1.08)",
               }}
-              transition={{ duration: 2.2, ease: DOOR_EASE }}
+              transition={{ duration: 2.0, ease: DOOR_EASE }}
               style={{
                 left: "49.847%",
                 width: "50.153%",
@@ -175,13 +185,13 @@ function RoyalDoorCard() {
                 backgroundPosition: "71.812% 75.127%",
                 transformOrigin: "right center",
               }}
-              className="absolute top-0 h-full bg-no-repeat"
+              className="absolute top-0 h-full bg-no-repeat shadow-[inset_8px_0_20px_rgba(18,7,13,0.65)]"
             />
           </button>
         </motion.div>
       </motion.div>
 
-      <p className="mt-3 text-center text-xs font-medium tracking-wider text-[#e6c58f]/75 uppercase">
+      <p className="mt-4 text-center text-xs font-medium tracking-wider text-[#e6c58f]/75 uppercase">
         Tap the door to {open ? "close" : "open"} it
       </p>
     </div>
@@ -195,7 +205,7 @@ export function HeroSection() {
         {/* Soft warm glow behind the door */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_74%_45%,rgba(230,197,143,0.16),transparent_55%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_74%_45%,rgba(230,197,143,0.14),transparent_55%)]"
         />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
