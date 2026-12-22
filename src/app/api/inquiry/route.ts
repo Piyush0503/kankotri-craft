@@ -1,93 +1,6 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
 import { getMongoDatabase } from "@/lib/mongodb";
-
-const SMTP_HOST = process.env.SMTP_HOST || "smtp.gmail.com";
-const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
-const SMTP_USER =
-  process.env.SMTP_USER || process.env.GMAIL_USER || "piyushpatan2003@gmail.com";
-const SMTP_PASS =
-  process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || "";
-const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || SMTP_USER;
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
-async function sendViaNodemailer(payload: {
-  name: string;
-  email: string;
-  eventDate: string;
-  theme: string;
-  message: string;
-}): Promise<{ sent: boolean; error?: string }> {
-  if (!SMTP_PASS) {
-    return {
-      sent: false,
-      error: "SMTP_PASS (or GMAIL_APP_PASSWORD) is not configured in .env.local.",
-    };
-  }
-
-  const { name, email, eventDate, theme, message } = payload;
-
-  const transporter = nodemailer.createTransport({
-    host: SMTP_HOST,
-    port: SMTP_PORT,
-    secure: SMTP_PORT === 465,
-    connectionTimeout: 8000,
-    greetingTimeout: 8000,
-    socketTimeout: 10000,
-    auth: {
-      user: SMTP_USER,
-      pass: SMTP_PASS,
-    },
-  });
-
-  const safeName = escapeHtml(name);
-  const safeEmail = escapeHtml(email || "Not provided");
-  const safeDate = escapeHtml(eventDate || "Flexible");
-  const safeTheme = escapeHtml(theme || "Not specified");
-  const safeMessage = escapeHtml(message).replaceAll("\n", "<br />");
-
-  await transporter.sendMail({
-    from: `"Kankotri Crafts Studio" <${SMTP_USER}>`,
-    to: NOTIFY_EMAIL,
-    replyTo: email || undefined,
-    subject: `New Kankotri Crafts Inquiry — ${name}`,
-    text: [
-      `New Digital Kankotri Inquiry`,
-      `Name: ${name}`,
-      `Client Email: ${email || "Not provided"}`,
-      `Wedding Date: ${eventDate || "Flexible"}`,
-      `Preferred Theme: ${theme || "Not specified"}`,
-      ``,
-      `Message:`,
-      message,
-    ].join("\n"),
-    html: `
-      <div style="font-family: Georgia, serif; background:#12070d; color:#fbf3ea; padding:28px; border-radius:16px; max-width:560px;">
-        <p style="color:#e6c58f; font-size:13px; letter-spacing:2px; text-transform:uppercase; margin:0 0 8px;">Kankotri Crafts</p>
-        <h2 style="margin:0 0 16px; color:#fbf3ea;">New Digital Kankotri Inquiry</h2>
-        <table style="width:100%; border-collapse:collapse; font-family: Arial, sans-serif; font-size:14px;">
-          <tr><td style="padding:6px 0; color:#e6c58f;">Name:</td><td style="padding:6px 0;">${safeName}</td></tr>
-          <tr><td style="padding:6px 0; color:#e6c58f;">Client Email:</td><td style="padding:6px 0;">${safeEmail}</td></tr>
-          <tr><td style="padding:6px 0; color:#e6c58f;">Wedding Date:</td><td style="padding:6px 0;">${safeDate}</td></tr>
-          <tr><td style="padding:6px 0; color:#e6c58f;">Preferred Theme:</td><td style="padding:6px 0;">${safeTheme}</td></tr>
-        </table>
-        <div style="margin-top:16px; padding:14px; background:#1d0b14; border:1px solid rgba(230,197,143,0.25); border-radius:10px; font-family: Arial, sans-serif; font-size:14px; line-height:1.6;">
-          ${safeMessage}
-        </div>
-      </div>
-    `,
-  });
-
-  return { sent: true };
-}
+import { sendInquiryNotification } from "@/lib/mailer";
 
 export async function POST(request: Request) {
   try {
@@ -123,10 +36,10 @@ export async function POST(request: Request) {
       insertedId = result.insertedId;
     }
 
-    // 2. Send email via Nodemailer (Gmail SMTP)
+    // 2. Send email notification via Nodemailer (src/lib/mailer.ts)
     let emailResult: { sent: boolean; error?: string } = { sent: false };
     try {
-      emailResult = await sendViaNodemailer({
+      emailResult = await sendInquiryNotification({
         name,
         email,
         eventDate,
@@ -140,7 +53,7 @@ export async function POST(request: Request) {
         sent: false,
         error:
           code === "ETIMEDOUT" || code === "ECONNREFUSED"
-            ? "Outbound SMTP (port 465) is blocked on this network."
+            ? "Outbound SMTP is blocked on this local network."
             : "Nodemailer delivery failed.",
       };
     }
@@ -160,7 +73,7 @@ export async function POST(request: Request) {
           ok: false,
           error:
             emailResult.error ||
-            "Configure MONGODB_URI and GMAIL_APP_PASSWORD in .env.local.",
+            "Configure MONGODB_URI and SMTP credentials in .env.local.",
         },
         { status: 502 }
       );
