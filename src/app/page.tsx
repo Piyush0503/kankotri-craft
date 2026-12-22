@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { MotionConfig } from "motion/react";
 import { AuroraBackground } from "@/components/react-bits/AuroraBackground";
+import { ScrollProgress } from "@/components/react-bits/ScrollProgress";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { WorkShowcase } from "@/components/WorkShowcase";
@@ -16,20 +18,23 @@ export default function Home() {
     useState<KankotriProject["id"]>("priya-anup");
 
   return (
-    <div className="relative min-h-screen bg-[#12070d] text-[#fbf3ea]">
-      <AuroraBackground />
-      <Header />
-      <main>
-        <HeroSection />
-        <WorkShowcase onSelectProjectForTablet={setSelectedProjectId} />
-        <TabletPreviewSection
-          selectedProjectId={selectedProjectId}
-          onSelectProjectId={setSelectedProjectId}
-        />
-        <ThemeDnaAndProcess />
-        <ReviewsSection />
-      </main>
-      <FooterSection />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#12070d] text-[#fbf3ea]">
+        <ScrollProgress />
+        <AuroraBackground />
+        <Header />
+        <main>
+          <HeroSection />
+          <WorkShowcase onSelectProjectForTablet={setSelectedProjectId} />
+          <TabletPreviewSection
+            selectedProjectId={selectedProjectId}
+            onSelectProjectId={setSelectedProjectId}
+          />
+          <ThemeDnaAndProcess />
+          <ReviewsSection />
+        </main>
+        <FooterSection />
+      </div>
+    </MotionConfig>
   );
 }
