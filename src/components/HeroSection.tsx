@@ -9,7 +9,7 @@ import {
   useSpring,
   type Variants,
 } from "motion/react";
-import { Calendar, Globe2, Sparkles, Tablet } from "lucide-react";
+import { Globe2, Sparkles, Tablet } from "lucide-react";
 import { MagneticButton } from "@/components/react-bits/MagneticButton";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -38,9 +38,6 @@ const HERO_PALETTES = [
     bgDeep: "#14060d",
     accent: "#e6c58f",
     rose: "#f2a7b5",
-    couple: "Priya & Anupkumar",
-    gujarati: "ચિ. પ્રિયા અને ચિ. અનુપકુમાર",
-    date: "29 Jan 2027",
   },
   {
     id: "emerald",
@@ -49,9 +46,6 @@ const HERO_PALETTES = [
     bgDeep: "#091b17",
     accent: "#e6c27a",
     rose: "#f2a7b5",
-    couple: "Sagar Royal Heritage",
-    gujarati: "શુભ લગ્ન આમંત્રણ",
-    date: "Winter Muhurat",
   },
   {
     id: "peacock",
@@ -60,9 +54,6 @@ const HERO_PALETTES = [
     bgDeep: "#091221",
     accent: "#ecc982",
     rose: "#f0adc0",
-    couple: "Aarav & Meera",
-    gujarati: "શુભ વિવાહ કંકોત્રી",
-    date: "14 Feb 2027",
   },
 ];
 
@@ -182,7 +173,7 @@ function RoyalKankotriHeroCard() {
               </span>
             </div>
 
-            {/* Center Couple & Calligraphy */}
+            {/* Center Gujarati Blessing & Invitation */}
             <motion.div
               key={active.id}
               initial={{ opacity: 0, y: 10 }}
@@ -190,23 +181,18 @@ function RoyalKankotriHeroCard() {
               transition={{ duration: 0.4, ease: EASE }}
               className="my-auto px-2"
             >
-              <p className="font-gujarati shiny-text text-5xl font-bold leading-snug">
+              <p className="font-gujarati shiny-text text-6xl font-bold leading-snug">
                 પધારો
               </p>
-              <h2 className="font-editorial mt-2 text-2xl font-semibold text-[#fbf3ea] sm:text-3xl">
-                {active.couple}
-              </h2>
               <p
-                className="font-gujarati mt-1 text-xs font-medium"
+                className="font-gujarati mt-2 text-lg font-medium tracking-wide"
                 style={{ color: active.rose }}
               >
-                {active.gujarati}
+                શુભ વિવાહ
               </p>
-
-              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#e6c58f]/30 bg-black/25 px-3.5 py-1 text-[11px] font-medium text-[#e6c58f]">
-                <Calendar className="h-3 w-3" />
-                <span>{active.date}</span>
-              </div>
+              <p className="font-editorial mt-2 text-base italic text-[#fbf3ea]/85">
+                You are warmly invited
+              </p>
             </motion.div>
 
             {/* Bottom Diyas + Interactive Theme Switcher */}
