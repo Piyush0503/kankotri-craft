@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type PointerEvent } from "react";
+import { useState, type PointerEvent } from "react";
 import {
   motion,
   MotionConfig,
@@ -9,20 +9,19 @@ import {
   useSpring,
   type Variants,
 } from "motion/react";
-import { Globe2, Tablet } from "lucide-react";
+import { Calendar, Globe2, Sparkles, Tablet } from "lucide-react";
 import { MagneticButton } from "@/components/react-bits/MagneticButton";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const DOOR_EASE = [0.6, 0, 0.2, 1] as const;
 
 const list: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
+  show: { transition: { staggerChildren: 0.1, delayChildren: 0.15 } },
 };
 
 const item: Variants = {
   hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.85, ease: EASE } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
 };
 
 const STATS = [
@@ -31,168 +30,219 @@ const STATS = [
   ["100%", "Tablet & Mobile Ready"],
 ];
 
-function RoyalDoorCard() {
-  const [open, setOpen] = useState(false);
+const HERO_PALETTES = [
+  {
+    id: "wine",
+    name: "Royal Wine",
+    bg: "#2a0e1b",
+    bgDeep: "#14060d",
+    accent: "#e6c58f",
+    rose: "#f2a7b5",
+    couple: "Priya & Anupkumar",
+    gujarati: "ચિ. પ્રિયા અને ચિ. અનુપકુમાર",
+    date: "29 Jan 2027",
+  },
+  {
+    id: "emerald",
+    name: "Royal Emerald",
+    bg: "#12342c",
+    bgDeep: "#091b17",
+    accent: "#e6c27a",
+    rose: "#f2a7b5",
+    couple: "Sagar Royal Heritage",
+    gujarati: "શુભ લગ્ન આમંત્રણ",
+    date: "Winter Muhurat",
+  },
+  {
+    id: "peacock",
+    name: "Peacock Sapphire",
+    bg: "#132642",
+    bgDeep: "#091221",
+    accent: "#ecc982",
+    rose: "#f0adc0",
+    couple: "Aarav & Meera",
+    gujarati: "શુભ વિવાહ કંકોત્રી",
+    date: "14 Feb 2027",
+  },
+];
+
+function Diya({ delay }: { delay: number }) {
+  return (
+    <span aria-hidden="true" className="flex flex-col items-center">
+      <motion.span
+        className="h-4 w-2.5 origin-bottom rounded-[50%_50%_50%_50%/65%_65%_35%_35%] bg-gradient-to-t from-[#e8641a] to-[#ffd45c] shadow-[0_0_16px_5px_rgba(255,175,60,0.45)]"
+        animate={{
+          scaleY: [1, 1.18, 0.92, 1.1, 1],
+          scaleX: [1, 0.92, 1.06, 0.96, 1],
+          rotate: [0, -3, 3, -2, 0],
+        }}
+        transition={{
+          duration: 1.4,
+          delay,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+      <span className="h-2.5 w-7 rounded-b-full bg-gradient-to-b from-[#d99b43] to-[#8c521b]" />
+    </span>
+  );
+}
+
+function RoyalKankotriHeroCard() {
+  const [paletteIdx, setPaletteIdx] = useState(0);
   const reduce = useReducedMotion();
+  const active = HERO_PALETTES[paletteIdx];
+
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const rotateY = useSpring(x, { stiffness: 75, damping: 18 });
-  const rotateX = useSpring(y, { stiffness: 75, damping: 18 });
-
-  useEffect(() => {
-    const t = setTimeout(() => setOpen(true), 750);
-    return () => clearTimeout(t);
-  }, []);
+  const rotateY = useSpring(x, { stiffness: 90, damping: 20 });
+  const rotateX = useSpring(y, { stiffness: 90, damping: 20 });
 
   function tilt(e: PointerEvent<HTMLDivElement>) {
     if (reduce || e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
-    x.set(((e.clientX - r.left) / r.width - 0.5) * 7);
-    y.set(-((e.clientY - r.top) / r.height - 0.5) * 5);
+    x.set(((e.clientX - r.left) / r.width - 0.5) * 10);
+    y.set(-((e.clientY - r.top) / r.height - 0.5) * 8);
   }
 
   return (
     <div
       className="mx-auto w-full max-w-[360px] px-2"
-      style={{ perspective: 1400 }}
+      style={{ perspective: 1300 }}
     >
       <motion.div
-        onPointerMove={tilt}
-        onPointerLeave={() => {
-          x.set(0);
-          y.set(0);
-        }}
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="relative"
+        animate={{ y: [0, -7, 0] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
       >
-        {/* Royal Plum & Gold Arched Doorway Frame */}
         <motion.div
-          animate={{ scale: open ? 1.02 : 1 }}
-          transition={{ duration: 2.2, ease: DOOR_EASE }}
-          className="relative mx-auto aspect-[326/375] w-full overflow-hidden rounded-t-[160px] rounded-b-2xl border border-[#e6c58f]/40 bg-[#12070d] p-1.5 shadow-[0_32px_90px_rgba(0,0,0,0.8),0_0_60px_rgba(122,31,61,0.3)]"
+          onPointerMove={tilt}
+          onPointerLeave={() => {
+            x.set(0);
+            y.set(0);
+          }}
+          style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+          animate={{
+            background: `radial-gradient(circle at 50% 28%, ${active.bg} 0%, ${active.bgDeep} 100%)`,
+          }}
+          transition={{ duration: 0.55 }}
+          className="relative aspect-[3/4.1] w-full overflow-hidden rounded-t-[175px] rounded-b-3xl border border-[#e6c58f]/40 p-6 text-center shadow-[0_32px_90px_rgba(0,0,0,0.75),0_0_55px_rgba(230,197,143,0.14)]"
         >
-          {/* Interactive Doorway */}
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close the door" : "Open the door"}
-            aria-pressed={open}
-            style={{ perspective: "1100px" }}
-            className="relative h-full w-full cursor-pointer overflow-hidden rounded-t-[152px] rounded-b-xl border border-[#e6c58f]/25 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-[#e6c58f]"
+          {/* Double Gold Filigree Arch Border */}
+          <div className="pointer-events-none absolute inset-3 rounded-t-[164px] rounded-b-2xl border border-[#e6c58f]/45" />
+          <div className="pointer-events-none absolute inset-4.5 rounded-t-[156px] rounded-b-xl border border-[#e6c58f]/18" />
+
+          {/* Subtle Rotating Mandala behind Card Content */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 200 200"
+            className="animate-slow-spin pointer-events-none absolute top-1/2 left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 text-[#e6c58f] opacity-[0.07]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.8"
           >
-            {/* Inside Royal Plum & Gold Sanctuary (Synced with Site Theme) */}
-            <span
-              style={{
-                background:
-                  "radial-gradient(ellipse at 50% 48%, #4d1b33 0%, #260c19 58%, #12070d 100%)",
-              }}
-              className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-10 text-center"
-            >
-              {/* Inner Gold Arch Hairline */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-3 rounded-t-[140px] rounded-b-lg border border-[#e6c58f]/30"
-              />
+            <circle cx="100" cy="100" r="88" strokeDasharray="3 4" />
+            <circle cx="100" cy="100" r="64" />
+            <circle cx="100" cy="100" r="40" strokeDasharray="2 3" />
+          </svg>
 
-              <motion.span
-                initial={false}
-                animate={{
-                  opacity: open ? 1 : 0,
-                  y: open ? 0 : 10,
-                  scale: open ? 1 : 0.94,
-                }}
-                transition={{
-                  duration: 0.85,
-                  delay: open ? 0.75 : 0,
-                  ease: EASE,
-                }}
-                className="font-gujarati relative z-10 text-xs font-medium tracking-wide text-[#e6c58f] sm:text-sm"
-              >
+          {/* Drifting Gold Sparkles */}
+          {!reduce && (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+              {[
+                { left: "22%", top: "28%", d: 0 },
+                { left: "76%", top: "24%", d: 0.9 },
+                { left: "26%", top: "68%", d: 1.5 },
+                { left: "72%", top: "64%", d: 0.4 },
+              ].map((s, idx) => (
+                <motion.span
+                  key={idx}
+                  animate={{ y: [0, -10, 0], opacity: [0.25, 0.85, 0.25] }}
+                  transition={{
+                    duration: 3.4 + idx * 0.4,
+                    delay: s.d,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  style={{ left: s.left, top: s.top }}
+                  className="absolute h-1.5 w-1.5 rounded-full bg-[#e6c58f]"
+                />
+              ))}
+            </div>
+          )}
+
+          {/* Inner Kankotri Content */}
+          <div className="relative z-10 flex h-full flex-col items-center justify-between pt-6 pb-2">
+            {/* Top Crown Emblem + Blessing */}
+            <div className="flex flex-col items-center">
+              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full border border-[#e6c58f]/45 bg-[#e6c58f]/10 text-[#e6c58f]">
+                <Sparkles className="h-4 w-4" />
+              </div>
+              <span className="font-gujarati text-xs font-medium tracking-wider text-[#e6c58f]">
                 ॥ શ્રી ગણેશાય નમઃ ॥
-              </motion.span>
+              </span>
+            </div>
 
-              <motion.b
-                initial={false}
-                animate={{
-                  opacity: open ? 1 : 0,
-                  y: open ? 0 : 14,
-                  scale: open ? 1 : 0.94,
-                }}
-                transition={{
-                  duration: 1.0,
-                  delay: open ? 0.95 : 0,
-                  ease: EASE,
-                }}
-                className="font-gujarati shiny-text relative z-10 text-4xl font-bold leading-tight sm:text-5xl"
-              >
+            {/* Center Couple & Calligraphy */}
+            <motion.div
+              key={active.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: EASE }}
+              className="my-auto px-2"
+            >
+              <p className="font-gujarati shiny-text text-5xl font-bold leading-snug">
                 પધારો
-              </motion.b>
-
-              <motion.span
-                initial={false}
-                animate={{
-                  opacity: open ? 1 : 0,
-                  y: open ? 0 : 12,
-                  scale: open ? 1 : 0.95,
-                }}
-                transition={{
-                  duration: 1.0,
-                  delay: open ? 1.1 : 0,
-                  ease: EASE,
-                }}
-                className="font-editorial relative z-10 text-sm italic text-[#fbf3ea]/90 sm:text-base"
+              </p>
+              <h2 className="font-editorial mt-2 text-2xl font-semibold text-[#fbf3ea] sm:text-3xl">
+                {active.couple}
+              </h2>
+              <p
+                className="font-gujarati mt-1 text-xs font-medium"
+                style={{ color: active.rose }}
               >
-                You are warmly invited
-              </motion.span>
-            </span>
+                {active.gujarati}
+              </p>
 
-            {/* Left Carved Door Leaf (Color-graded to Royal Plum Rosewood) */}
-            <motion.span
-              initial={false}
-              animate={{
-                rotateY: open ? 96 : 0,
-                filter: open
-                  ? "sepia(0.28) hue-rotate(-38deg) saturate(0.85) brightness(0.48) contrast(1.08)"
-                  : "sepia(0.28) hue-rotate(-38deg) saturate(0.85) brightness(0.76) contrast(1.08)",
-              }}
-              transition={{ duration: 2.0, ease: DOOR_EASE }}
-              style={{
-                left: "0.000%",
-                width: "49.847%",
-                backgroundImage: "url(/images/royal-door.jpg)",
-                backgroundSize: "329.846% 152.533%",
-                backgroundPosition: "28.112% 75.127%",
-                transformOrigin: "left center",
-              }}
-              className="absolute top-0 h-full bg-no-repeat shadow-[inset_-8px_0_20px_rgba(18,7,13,0.65)]"
-            />
+              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#e6c58f]/30 bg-black/25 px-3.5 py-1 text-[11px] font-medium text-[#e6c58f]">
+                <Calendar className="h-3 w-3" />
+                <span>{active.date}</span>
+              </div>
+            </motion.div>
 
-            {/* Right Carved Door Leaf (Color-graded to Royal Plum Rosewood) */}
-            <motion.span
-              initial={false}
-              animate={{
-                rotateY: open ? -96 : 0,
-                filter: open
-                  ? "sepia(0.28) hue-rotate(-38deg) saturate(0.85) brightness(0.48) contrast(1.08)"
-                  : "sepia(0.28) hue-rotate(-38deg) saturate(0.85) brightness(0.76) contrast(1.08)",
-              }}
-              transition={{ duration: 2.0, ease: DOOR_EASE }}
-              style={{
-                left: "49.847%",
-                width: "50.153%",
-                backgroundImage: "url(/images/royal-door.jpg)",
-                backgroundSize: "327.829% 152.533%",
-                backgroundPosition: "71.812% 75.127%",
-                transformOrigin: "right center",
-              }}
-              className="absolute top-0 h-full bg-no-repeat shadow-[inset_8px_0_20px_rgba(18,7,13,0.65)]"
-            />
-          </button>
+            {/* Bottom Diyas + Interactive Theme Switcher */}
+            <div className="w-full">
+              <div className="mb-3 flex items-center justify-between px-6">
+                <Diya delay={0} />
+                <span className="font-script text-xl text-[#e6c58f]/90">
+                  Shubh Vivah
+                </span>
+                <Diya delay={0.5} />
+              </div>
+
+              <div className="flex items-center justify-center gap-2 border-t border-[#e6c58f]/15 pt-3">
+                {HERO_PALETTES.map((p, idx) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setPaletteIdx(idx)}
+                    aria-label={`Preview ${p.name} theme`}
+                    title={p.name}
+                    className={`h-5 w-5 cursor-pointer rounded-full border-2 transition-transform hover:scale-110 ${
+                      paletteIdx === idx
+                        ? "scale-110 border-[#e6c58f] shadow-[0_0_10px_rgba(230,197,143,0.6)]"
+                        : "border-white/30"
+                    }`}
+                    style={{ backgroundColor: p.bg }}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
         </motion.div>
       </motion.div>
 
       <p className="mt-4 text-center text-xs font-medium tracking-wider text-[#e6c58f]/75 uppercase">
-        Tap the door to {open ? "close" : "open"} it
+        Interactive Kankotri • Switch Themes Live
       </p>
     </div>
   );
@@ -202,7 +252,7 @@ export function HeroSection() {
   return (
     <MotionConfig reducedMotion="user">
       <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40">
-        {/* Soft warm glow behind the door */}
+        {/* Soft warm glow behind the hero card */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_74%_45%,rgba(230,197,143,0.14),transparent_55%)]"
@@ -280,7 +330,7 @@ export function HeroSection() {
             </motion.dl>
           </motion.div>
 
-          <RoyalDoorCard />
+          <RoyalKankotriHeroCard />
         </div>
       </section>
     </MotionConfig>
