@@ -48,13 +48,13 @@ export async function POST(request: Request) {
       });
     } catch (err) {
       console.error("Nodemailer error:", err);
-      const code = (err as { code?: string })?.code;
+      const errObj = err as { code?: string; message?: string };
       emailResult = {
         sent: false,
         error:
-          code === "ETIMEDOUT" || code === "ECONNREFUSED"
-            ? "Outbound SMTP is blocked on this local network."
-            : "Nodemailer delivery failed.",
+          errObj?.code === "ETIMEDOUT" || errObj?.code === "ECONNREFUSED"
+            ? "Outbound SMTP is blocked on this network."
+            : errObj?.message || "Nodemailer delivery failed.",
       };
     }
 
@@ -83,6 +83,7 @@ export async function POST(request: Request) {
       ok: true,
       savedToDb,
       emailSent: emailResult.sent,
+      ...(emailResult.sent ? {} : { emailError: emailResult.error }),
     });
   } catch (err) {
     console.error("Inquiry route error:", err);

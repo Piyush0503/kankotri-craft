@@ -21,9 +21,13 @@ export async function sendInquiryNotification({
   theme,
   message,
 }: InquiryEmailPayload): Promise<{ sent: boolean; error?: string }> {
-  const smtpUser = process.env.SMTP_USER || process.env.GMAIL_USER;
-  const smtpPass = process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD;
-  const notifyEmail = process.env.NOTIFY_EMAIL || smtpUser;
+  const smtpUser = (process.env.SMTP_USER || process.env.GMAIL_USER || "").trim();
+  const smtpPass = (
+    process.env.SMTP_PASS ||
+    process.env.GMAIL_APP_PASSWORD ||
+    ""
+  ).replace(/\s+/g, "");
+  const notifyEmail = (process.env.NOTIFY_EMAIL || smtpUser).trim();
 
   if (!smtpUser || !smtpPass || !notifyEmail) {
     return {
