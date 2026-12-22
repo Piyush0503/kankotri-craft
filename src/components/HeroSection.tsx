@@ -65,46 +65,20 @@ function RoyalDoorCard() {
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className="relative"
       >
-        {/* Seamless edge-blended Royal Door Scene */}
+        {/* Pure Carved Double-Door Frame (no outer tile/wall background) */}
         <motion.div
           animate={{ scale: open ? 1.03 : 1 }}
-          transition={{ duration: 2.6, ease: DOOR_EASE }}
-          style={{
-            WebkitMaskImage:
-              "radial-gradient(ellipse 88% 90% at 50% 50%, #000 68%, transparent 100%)",
-            maskImage:
-              "radial-gradient(ellipse 88% 90% at 50% 50%, #000 68%, transparent 100%)",
-          }}
-          className="relative aspect-[536/572] w-full overflow-hidden rounded-3xl"
+          transition={{ duration: 2.4, ease: DOOR_EASE }}
+          className="relative mx-auto aspect-[326/375] w-full max-w-[350px] overflow-hidden rounded-2xl border-2 border-[#e6c58f]/45 bg-[#1a0912] shadow-[0_32px_90px_rgba(0,0,0,0.75),0_0_50px_rgba(122,31,61,0.28)]"
         >
-          {/* Outer Haveli Arch Photo (transparently blended into #12070d) */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/royal-door.jpg"
-            alt="Royal Haveli Doorway"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover select-none"
-          />
-
-          {/* Subtle royal plum tint on outer edges to match theme */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_52%,transparent_52%,rgba(18,7,13,0.55)_100%)]"
-          />
-
-          {/* Interactive Doorway Cutout */}
+          {/* Interactive Doorway */}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close the door" : "Open the door"}
             aria-pressed={open}
-            style={{
-              left: "19.590%",
-              top: "25.874%",
-              width: "60.821%",
-              height: "65.559%",
-              perspective: "900px",
-            }}
-            className="absolute cursor-pointer border-0 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-[#e6c58f]"
+            style={{ perspective: "900px" }}
+            className="relative h-full w-full cursor-pointer border-0 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-[#e6c58f]"
           >
             {/* Inside Warm Ivory & Gold Invitation */}
             <span
