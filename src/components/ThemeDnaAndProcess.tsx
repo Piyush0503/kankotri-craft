@@ -9,7 +9,7 @@ export function ThemeDnaAndProcess() {
   return (
     <>
       {/* Theme DNA & Typography Analysis */}
-      <section id="theme-dna" className="relative z-10 py-20 sm:py-24">
+      <section id="theme-dna" className="relative z-10 py-14 sm:py-18">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -128,7 +128,7 @@ export function ThemeDnaAndProcess() {
       </section>
 
       {/* 4-Step Craft Process */}
-      <section id="process" className="relative z-10 py-20 sm:py-24">
+      <section id="process" className="relative z-10 py-14 sm:py-18">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

@@ -9,7 +9,14 @@ import {
   useSpring,
   type Variants,
 } from "motion/react";
-import { Globe2, Sparkles, Tablet } from "lucide-react";
+import {
+  CheckCircle2,
+  Globe2,
+  MapPin,
+  Music,
+  Sparkles,
+  Tablet,
+} from "lucide-react";
 import { MagneticButton } from "@/components/react-bits/MagneticButton";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -28,6 +35,14 @@ const STATS = [
   ["2+", "Live Works"],
   ["8+", "Colour Themes"],
   ["100%", "Tablet & Mobile Ready"],
+  ["48h", "Custom Launch"],
+];
+
+const HERO_FEATURES = [
+  { icon: Sparkles, label: "Gujarati & English" },
+  { icon: Music, label: "Shehnai & Curtain" },
+  { icon: MapPin, label: "Venue Maps & RSVP" },
+  { icon: CheckCircle2, label: "WhatsApp Ready" },
 ];
 
 const HERO_PALETTES = [
@@ -247,53 +262,59 @@ function RoyalKankotriHeroCard() {
 export function HeroSection() {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40">
+      <section className="relative overflow-hidden pt-26 pb-12 sm:pt-32 sm:pb-16">
         {/* Soft warm glow behind the hero card */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_74%_45%,rgba(140,95,24,0.12),transparent_55%)]"
         />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr]">
           <motion.div
             variants={list}
             initial="hidden"
             animate="show"
             className="text-center lg:text-left"
           >
-            <motion.p
-              variants={item}
-              className="font-gujarati text-sm font-medium tracking-wide text-[#8c5f18] sm:text-base"
-            >
-              ॥ શ્રી ગણેશાય નમઃ ॥
-            </motion.p>
-
-            <motion.p
-              variants={item}
-              className="font-script mt-1 text-3xl text-[#8a2c3d]"
-            >
-              Kankotri Crafts
-            </motion.p>
 
             <motion.h1
               variants={item}
-              className="font-editorial mt-3 text-4xl font-semibold leading-[1.1] tracking-tight text-[#2b1e14] sm:text-6xl"
+              className="font-editorial mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-[#2b1e14] sm:text-6xl"
             >
               Royal Digital Kankotri for Timeless Celebrations
             </motion.h1>
 
             <motion.p
               variants={item}
-              className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-[#5c4632] sm:text-lg lg:mx-0"
+              className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#5c4632] sm:text-lg lg:mx-0"
             >
               Interactive wedding websites with Gujarati artistry, royal
               typography, and fluid animation—crafted for your family’s
-              celebration.
+              celebration across phones, tablets, and desktops worldwide.
             </motion.p>
+
+            {/* Included Capabilities Pills */}
+            <motion.div
+              variants={item}
+              className="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start"
+            >
+              {HERO_FEATURES.map((feat) => {
+                const Icon = feat.icon;
+                return (
+                  <span
+                    key={feat.label}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#8c5f18]/20 bg-[#fdf9f1]/85 px-3 py-1 text-xs font-medium text-[#2b1e14]"
+                  >
+                    <Icon className="h-3.5 w-3.5 text-[#8c5f18]" />
+                    <span>{feat.label}</span>
+                  </span>
+                );
+              })}
+            </motion.div>
 
             <motion.div
               variants={item}
-              className="mt-9 flex flex-wrap justify-center gap-4 lg:justify-start"
+              className="mt-7 flex flex-wrap justify-center gap-4 lg:justify-start"
             >
               <MagneticButton
                 href="#works"
@@ -313,11 +334,11 @@ export function HeroSection() {
 
             <motion.dl
               variants={item}
-              className="mt-12 flex justify-center gap-8 border-t border-[#8c5f18]/20 pt-6 lg:justify-start"
+              className="mt-8 grid grid-cols-2 gap-6 border-t border-[#8c5f18]/20 pt-5 sm:grid-cols-4"
             >
               {STATS.map(([value, label]) => (
                 <div key={label} className="flex flex-col-reverse">
-                  <dt className="text-sm text-[#5c4632]">{label}</dt>
+                  <dt className="text-xs text-[#5c4632]">{label}</dt>
                   <dd className="font-editorial text-3xl font-semibold text-[#8c5f18]">
                     {value}
                   </dd>

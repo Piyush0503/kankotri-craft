@@ -10,7 +10,7 @@ export function ReviewsSection() {
   return (
     <section
       id="reviews"
-      className="relative z-10 overflow-hidden py-20 sm:py-28"
+      className="relative z-10 overflow-hidden py-14 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div

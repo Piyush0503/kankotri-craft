@@ -29,7 +29,7 @@ export function WorkShowcase({ onSelectProjectForTablet }: WorkShowcaseProps) {
   };
 
   return (
-    <section id="works" className="relative z-10 py-20 sm:py-28">
+    <section id="works" className="relative z-10 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Heading */}
         <motion.div
