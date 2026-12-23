@@ -56,9 +56,9 @@ export function Header() {
             <span className="font-editorial block text-lg font-semibold tracking-wide text-[#2b1e14]">
               Kankotri <span className="text-[#8c5f18]">Crafts</span>
             </span>
-            <span className="font-gujarati block text-[10px] tracking-wider text-[#734912]/85">
+            {/* <span className="font-gujarati block text-[10px] tracking-wider text-[#734912]/85">
               શ્રી ગણેશાય નમઃ • શુભ વિવાહ
-            </span>
+            </span> */}
           </div>
         </a>
 
