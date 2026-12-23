@@ -52,21 +52,20 @@ export function TabletPreviewSection({
   return (
     <section id="tablet-preview" className="relative z-10 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-          className="mb-12 text-center"
+          transition={{ duration: 0.55 }}
+          className="mb-10 text-center"
         >
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8c5f18]">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--site-accent)]">
             Interactive Device Experience
           </span>
-          <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#2b1e14] sm:text-5xl">
+          <h2 className="font-editorial mt-2.5 text-3xl font-semibold text-[var(--site-text)] sm:text-5xl">
             How Guests Experience It on Tablet &amp; Mobile
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm text-[#5c4632] sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--site-muted)] sm:text-base">
             Switch between your live Kankotri templates, test Tablet vs. Mobile
             viewports, or toggle live heritage color palettes right inside the
             device frame.
@@ -74,8 +73,7 @@ export function TabletPreviewSection({
         </motion.div>
 
         {/* Control Toolbar */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#8c5f18]/22 bg-[#fdf9f1]/90 p-3 shadow-sm backdrop-blur-md sm:px-5">
-          {/* Project Switcher */}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--site-border)] bg-[var(--site-surface)] p-3 sm:px-5">
           <div className="flex flex-wrap items-center gap-2">
             {KANKOTRI_PROJECTS.map((item) => {
               const active = item.id === selectedProjectId;
@@ -84,10 +82,10 @@ export function TabletPreviewSection({
                   key={item.id}
                   type="button"
                   onClick={() => handleProjectSwitch(item.id)}
-                  className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                  className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                     active
-                      ? "bg-[#8c5f18] text-[#fffdf8] shadow-sm"
-                      : "border border-[#8c5f18]/25 bg-[#f5ecdc] text-[#5c4632] hover:border-[#8c5f18]/55"
+                      ? "bg-[var(--site-accent)] text-[var(--site-accent-fg)]"
+                      : "border border-[var(--site-border)] bg-[var(--site-surface-alt)] text-[var(--site-muted)] hover:text-[var(--site-text)]"
                   }`}
                 >
                   {item.title}
@@ -96,16 +94,15 @@ export function TabletPreviewSection({
             })}
           </div>
 
-          {/* Mode & Device Controls */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-full border border-[#8c5f18]/25 bg-[#f5ecdc] p-1">
+            <div className="flex rounded-full border border-[var(--site-border)] bg-[var(--site-surface-alt)] p-1">
               <button
                 type="button"
                 onClick={() => setViewMode("interactive")}
                 className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   viewMode === "interactive"
-                    ? "bg-[#8c5f18]/18 text-[#734912]"
-                    : "text-[#5c4632] hover:text-[#2b1e14]"
+                    ? "bg-[var(--site-surface)] text-[var(--site-text)]"
+                    : "text-[var(--site-muted)] hover:text-[var(--site-text)]"
                 }`}
               >
                 Theme Studio
@@ -115,23 +112,23 @@ export function TabletPreviewSection({
                 onClick={() => setViewMode("live")}
                 className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   viewMode === "live"
-                    ? "bg-[#8c5f18]/18 text-[#734912]"
-                    : "text-[#5c4632] hover:text-[#2b1e14]"
+                    ? "bg-[var(--site-surface)] text-[var(--site-text)]"
+                    : "text-[var(--site-muted)] hover:text-[var(--site-text)]"
                 }`}
               >
                 Live Iframe
               </button>
             </div>
 
-            <div className="flex rounded-full border border-[#8c5f18]/25 bg-[#f5ecdc] p-1">
+            <div className="flex rounded-full border border-[var(--site-border)] bg-[var(--site-surface-alt)] p-1">
               <button
                 type="button"
                 onClick={() => setDevice("tablet")}
                 aria-label="Tablet preview"
                 className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   device === "tablet"
-                    ? "bg-[#8c5f18] text-[#fffdf8]"
-                    : "text-[#5c4632] hover:text-[#2b1e14]"
+                    ? "bg-[var(--site-accent)] text-[var(--site-accent-fg)]"
+                    : "text-[var(--site-muted)] hover:text-[var(--site-text)]"
                 }`}
               >
                 <Tablet className="h-3.5 w-3.5" />
@@ -143,8 +140,8 @@ export function TabletPreviewSection({
                 aria-label="Mobile preview"
                 className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   device === "mobile"
-                    ? "bg-[#8c5f18] text-[#fffdf8]"
-                    : "text-[#5c4632] hover:text-[#2b1e14]"
+                    ? "bg-[var(--site-accent)] text-[var(--site-accent-fg)]"
+                    : "text-[var(--site-muted)] hover:text-[var(--site-text)]"
                 }`}
               >
                 <Smartphone className="h-3.5 w-3.5" />
@@ -159,14 +156,13 @@ export function TabletPreviewSection({
           <motion.div
             layout
             transition={{ type: "spring", stiffness: 220, damping: 26 }}
-            className={`relative rounded-[2.4rem] border-[10px] border-[#3c2d20] bg-[#1f160f] p-2 shadow-[0_28px_80px_rgba(78,52,24,0.28)] ring-1 ring-[#8c5f18]/35 ${
+            className={`relative rounded-[2.2rem] border-[8px] border-[#2e241d] bg-[#1a130e] p-2 ring-1 ring-[var(--site-border-strong)] ${
               device === "tablet"
                 ? "w-full max-w-4xl"
                 : "w-full max-w-[380px]"
             }`}
           >
-            {/* Top Bezel Camera Dot */}
-            <div className="mb-2 flex items-center justify-between px-4 py-1 text-[11px] text-[#e6d7be]/75">
+            <div className="mb-2 flex items-center justify-between px-4 py-1 text-[11px] text-[#e6d7be]/80">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#e6c58f]/70" />
                 <span className="truncate font-mono text-[10px]">
@@ -184,8 +180,7 @@ export function TabletPreviewSection({
               </a>
             </div>
 
-            {/* Screen Area */}
-            <div className="relative h-[520px] w-full overflow-hidden rounded-[1.7rem] border border-white/10">
+            <div className="relative h-[520px] w-full overflow-hidden rounded-[1.5rem] border border-white/10">
               <AnimatePresence mode="wait">
                 {viewMode === "live" ? (
                   <motion.div
@@ -215,7 +210,6 @@ export function TabletPreviewSection({
                       color: activeTheme.cream,
                     }}
                   >
-                    {/* Simulated Top Bar inside Kankotri */}
                     <div className="flex items-center justify-between">
                       <span
                         className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium"
@@ -247,7 +241,6 @@ export function TabletPreviewSection({
                       </button>
                     </div>
 
-                    {/* Center Invitation Card */}
                     <div className="my-auto py-6 text-center">
                       <p
                         className="font-gujarati text-sm sm:text-base"
@@ -315,7 +308,6 @@ export function TabletPreviewSection({
                       </div>
                     </div>
 
-                    {/* Live Heritage Theme Switcher inside Tablet */}
                     <div
                       className="border-t pt-4"
                       style={{ borderColor: `${activeTheme.accent}25` }}
@@ -337,7 +329,7 @@ export function TabletPreviewSection({
                               title={t.name}
                               className={`h-6 w-6 cursor-pointer rounded-full border-2 transition-transform hover:scale-110 ${
                                 activeTheme.id === t.id
-                                  ? "scale-110 border-white shadow-md"
+                                  ? "scale-110 border-white"
                                   : "border-white/30"
                               }`}
                               style={{ backgroundColor: t.bg }}
@@ -351,9 +343,8 @@ export function TabletPreviewSection({
               </AnimatePresence>
             </div>
 
-            {/* Bottom Home Bar */}
             <div className="mt-2.5 flex justify-center">
-              <div className="h-1 w-24 rounded-full bg-[#e6c58f]/40" />
+              <div className="h-1 w-24 rounded-full bg-[#e6c58f]/35" />
             </div>
           </motion.div>
         </div>

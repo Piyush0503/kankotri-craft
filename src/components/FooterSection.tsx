@@ -8,7 +8,6 @@ import {
   Loader2,
   MessageCircle,
   Send,
-  Sparkles,
   X,
 } from "lucide-react";
 import { HERITAGE_THEMES, KANKOTRI_PROJECTS } from "@/data/kankotri-data";
@@ -75,29 +74,26 @@ export function FooterSection() {
   return (
     <footer
       id="contact"
-      className="relative z-10 border-t border-[#8c5f18]/20 bg-[#efe3cf] pt-20 pb-12"
+      className="relative z-10 border-t border-[var(--site-border)] bg-[var(--site-surface-alt)] pt-16 pb-12"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Top CTA & Email Inquiry Card */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65 }}
-          className="relative mb-16 overflow-hidden rounded-3xl border border-[#8c5f18]/25 bg-gradient-to-br from-[#fdf9f1] via-[#f8efe0] to-[#e6d7be] p-6 shadow-[0_20px_60px_rgba(78,52,24,0.08)] sm:p-12"
+          transition={{ duration: 0.55 }}
+          className="relative mb-14 overflow-hidden rounded-2xl border border-[var(--site-border-strong)] bg-[var(--site-surface)] p-6 sm:p-10"
         >
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-            {/* Left Copy & WhatsApp CTA */}
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#8c5f18]/30 bg-[#f5ecdc] px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#734912]">
-                <Sparkles className="h-3.5 w-3.5 text-[#8c5f18]" />
-                <span>Custom Commission</span>
+              <span className="inline-flex items-center rounded-full border border-[var(--site-border)] bg-[var(--site-surface-alt)] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--site-accent)]">
+                Custom Commission
               </span>
 
-              <h2 className="font-editorial mt-4 text-3xl font-semibold text-[#2b1e14] sm:text-5xl">
+              <h2 className="font-editorial mt-4 text-3xl font-semibold text-[var(--site-text)] sm:text-5xl">
                 Ready to Launch Your Royal Digital Kankotri?
               </h2>
-              <p className="mt-3 max-w-xl text-sm text-[#5c4632] sm:text-base">
+              <p className="mt-3 max-w-xl text-sm text-[var(--site-muted)] sm:text-base">
                 Get a custom-designed, mobile &amp; tablet perfected wedding
                 invitation website with your family rituals, music, and RSVP.
               </p>
@@ -107,7 +103,7 @@ export function FooterSection() {
                   href="https://wa.me/?text=Hello!%20I%20would%20like%20to%20commission%20a%20Digital%20Kankotri%20website."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="gap-2 rounded-full bg-gradient-to-r from-[#8c5f18] to-[#6e470c] px-6 py-3 text-sm font-semibold text-[#fffdf8] shadow-[0_8px_24px_rgba(140,95,24,0.22)]"
+                  className="gap-2 rounded-full bg-[var(--site-accent)] px-6 py-3 text-sm font-semibold text-[var(--site-accent-fg)] transition-opacity hover:opacity-90"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>WhatsApp Chat</span>
@@ -115,15 +111,14 @@ export function FooterSection() {
               </div>
             </div>
 
-            {/* Right Interactive Email Query Form */}
             <form
               onSubmit={handleEmailSubmit}
-              className="rounded-2xl border border-[#8c5f18]/22 bg-[#fdf9f1]/95 p-5 shadow-sm backdrop-blur-md sm:p-6"
+              className="rounded-2xl border border-[var(--site-border)] bg-[var(--site-bg)] p-5 sm:p-6"
             >
-              <h3 className="font-editorial text-2xl font-semibold text-[#2b1e14]">
+              <h3 className="font-editorial text-2xl font-semibold text-[var(--site-text)]">
                 Send an Email Query
               </h3>
-              <p className="mt-1 text-xs text-[#5c4632]">
+              <p className="mt-1 text-xs text-[var(--site-muted)]">
                 Fill in your celebration details and our studio will respond to
                 your inquiry shortly.
               </p>
@@ -132,7 +127,7 @@ export function FooterSection() {
                 <div>
                   <label
                     htmlFor="inquiry-name"
-                    className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#734912]"
+                    className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[var(--site-accent)]"
                   >
                     Your Name
                   </label>
@@ -143,14 +138,14 @@ export function FooterSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Aarav Patel"
-                    className="w-full rounded-xl border border-[#8c5f18]/25 bg-[#f5ecdc]/65 px-3.5 py-2.5 text-sm text-[#2b1e14] placeholder:text-[#5c4632]/45 focus:border-[#8c5f18] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--site-border)] bg-[var(--site-surface)] px-3.5 py-2.5 text-sm text-[var(--site-text)] placeholder:text-[var(--site-muted)]/50 focus:border-[var(--site-accent)] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="inquiry-email"
-                    className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#734912]"
+                    className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[var(--site-accent)]"
                   >
                     Your Email
                   </label>
@@ -161,7 +156,7 @@ export function FooterSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-[#8c5f18]/25 bg-[#f5ecdc]/65 px-3.5 py-2.5 text-sm text-[#2b1e14] placeholder:text-[#5c4632]/45 focus:border-[#8c5f18] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--site-border)] bg-[var(--site-surface)] px-3.5 py-2.5 text-sm text-[var(--site-text)] placeholder:text-[var(--site-muted)]/50 focus:border-[var(--site-accent)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -170,7 +165,7 @@ export function FooterSection() {
                 <div>
                   <label
                     htmlFor="inquiry-date"
-                    className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#734912]"
+                    className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[var(--site-accent)]"
                   >
                     Wedding Date
                   </label>
@@ -180,14 +175,14 @@ export function FooterSection() {
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
                     placeholder="e.g. Jan 2027"
-                    className="w-full rounded-xl border border-[#8c5f18]/25 bg-[#f5ecdc]/65 px-3.5 py-2.5 text-sm text-[#2b1e14] placeholder:text-[#5c4632]/45 focus:border-[#8c5f18] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--site-border)] bg-[var(--site-surface)] px-3.5 py-2.5 text-sm text-[var(--site-text)] placeholder:text-[var(--site-muted)]/50 focus:border-[var(--site-accent)] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="inquiry-theme"
-                    className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#734912]"
+                    className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[var(--site-accent)]"
                   >
                     Preferred Theme
                   </label>
@@ -195,7 +190,7 @@ export function FooterSection() {
                     id="inquiry-theme"
                     value={theme}
                     onChange={(e) => setTheme(e.target.value)}
-                    className="w-full rounded-xl border border-[#8c5f18]/25 bg-[#f5ecdc]/65 px-3.5 py-2.5 text-sm text-[#2b1e14] focus:border-[#8c5f18] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--site-border)] bg-[var(--site-surface)] px-3.5 py-2.5 text-sm text-[var(--site-text)] focus:border-[var(--site-accent)] focus:outline-none"
                   >
                     {HERITAGE_THEMES.map((t) => (
                       <option key={t.id} value={t.name}>
@@ -209,7 +204,7 @@ export function FooterSection() {
               <div className="mt-3">
                 <label
                   htmlFor="inquiry-message"
-                  className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#734912]"
+                  className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[var(--site-accent)]"
                 >
                   Message / Requirements
                 </label>
@@ -220,7 +215,7 @@ export function FooterSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share couple names, events, or any custom motif requests..."
-                  className="w-full rounded-xl border border-[#8c5f18]/25 bg-[#f5ecdc]/65 px-3.5 py-2.5 text-sm text-[#2b1e14] placeholder:text-[#5c4632]/45 focus:border-[#8c5f18] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--site-border)] bg-[var(--site-surface)] px-3.5 py-2.5 text-sm text-[var(--site-text)] placeholder:text-[var(--site-muted)]/50 focus:border-[var(--site-accent)] focus:outline-none"
                 />
               </div>
 
@@ -233,7 +228,7 @@ export function FooterSection() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#8c5f18] to-[#6e470c] px-5 py-3 text-sm font-semibold text-[#fffdf8] transition-transform hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-70"
+                className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--site-accent)] px-5 py-3 text-sm font-semibold text-[var(--site-accent-fg)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {submitting ? (
                   <>
@@ -251,33 +246,32 @@ export function FooterSection() {
           </div>
         </motion.div>
 
-        {/* Footer Columns */}
-        <div className="grid gap-10 border-b border-[#8c5f18]/18 pb-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 border-b border-[var(--site-border)] pb-12 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <div className="font-editorial text-2xl font-semibold text-[#2b1e14]">
-              Kankotri <span className="text-[#8c5f18]">Crafts</span>
+            <div className="font-editorial text-2xl font-semibold text-[var(--site-text)]">
+              Kankotri <span className="text-[var(--site-accent)]">Crafts</span>
             </div>
-            <p className="font-gujarati mt-1 text-xs text-[#734912]">
+            <p className="font-gujarati mt-1 text-xs text-[var(--site-accent)]">
               શુભમ ભવતુ • ડિજિટલ કંકોત્રી સ્ટુડિયો
             </p>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5c4632]">
-              Global digital wedding invitation studio crafting bespoke animated
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--site-muted)]">
+              Digital wedding invitation studio crafting bespoke animated
               experiences rooted in Indian heritage.
             </p>
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8c5f18]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--site-accent)]">
               Live Concept Works
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#5c4632]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[var(--site-muted)]">
               {KANKOTRI_PROJECTS.map((p) => (
                 <li key={p.id}>
                   <a
                     href={p.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[#2b1e14]"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--site-text)]"
                   >
                     <span>{p.title}</span>
                     <ExternalLink className="h-3 w-3" />
@@ -288,14 +282,14 @@ export function FooterSection() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8c5f18]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--site-accent)]">
               Explore Studio
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#5c4632]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[var(--site-muted)]">
               <li>
                 <a
                   href="#works"
-                  className="transition-colors hover:text-[#2b1e14]"
+                  className="transition-colors hover:text-[var(--site-text)]"
                 >
                   Live Showcase
                 </a>
@@ -303,7 +297,7 @@ export function FooterSection() {
               <li>
                 <a
                   href="#tablet-preview"
-                  className="transition-colors hover:text-[#2b1e14]"
+                  className="transition-colors hover:text-[var(--site-text)]"
                 >
                   Tablet &amp; Mobile View
                 </a>
@@ -311,7 +305,7 @@ export function FooterSection() {
               <li>
                 <a
                   href="#theme-dna"
-                  className="transition-colors hover:text-[#2b1e14]"
+                  className="transition-colors hover:text-[var(--site-text)]"
                 >
                   Theme DNA &amp; Fonts
                 </a>
@@ -319,7 +313,7 @@ export function FooterSection() {
               <li>
                 <a
                   href="#reviews"
-                  className="transition-colors hover:text-[#2b1e14]"
+                  className="transition-colors hover:text-[var(--site-text)]"
                 >
                   Client Reviews
                 </a>
@@ -328,11 +322,11 @@ export function FooterSection() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 text-xs text-[#5c4632] sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 text-xs text-[var(--site-muted)] sm:flex-row">
           <span>© 2026 Kankotri Crafts. All rights reserved.</span>
           <span>
             Design &amp; Developed by{" "}
-            <strong className="font-semibold text-[#734912]">
+            <strong className="font-semibold text-[var(--site-accent)]">
               Piyush Prajapati
             </strong>
           </span>
@@ -350,49 +344,55 @@ export function FooterSection() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 16 }}
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 12 }}
               transition={{ type: "spring", stiffness: 280, damping: 24 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md rounded-3xl border border-[#8c5f18]/35 bg-gradient-to-b from-[#fdf9f1] to-[#efe3cf] p-7 text-center shadow-[0_24px_80px_rgba(43,30,20,0.28)]"
+              className="relative w-full max-w-md rounded-2xl border border-[var(--site-border-strong)] bg-[var(--site-surface)] p-7 text-center"
             >
               <button
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setSuccessData(null)}
-                className="absolute top-4 right-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#8c5f18]/25 text-[#5c4632] transition-colors hover:bg-[#8c5f18]/10"
+                className="absolute top-4 right-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--site-border)] text-[var(--site-muted)] transition-colors hover:bg-[var(--site-surface-alt)]"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#8c5f18]/35 bg-[#8c5f18]/12 text-[#8c5f18]">
-                <CheckCircle2 className="h-9 w-9" />
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[var(--site-border-strong)] bg-[var(--site-surface-alt)] text-[var(--site-accent)]">
+                <CheckCircle2 className="h-8 w-8" />
               </div>
 
-              <p className="font-gujarati mt-4 text-sm font-medium text-[#8c5f18]">
+              <p className="font-gujarati mt-4 text-sm font-medium text-[var(--site-accent)]">
                 ॥ શુભમ ભવતુ ॥
               </p>
-              <h3 className="font-editorial mt-1 text-3xl font-semibold text-[#2b1e14]">
+              <h3 className="font-editorial mt-1 text-3xl font-semibold text-[var(--site-text)]">
                 Email Sent Successfully!
               </h3>
-              <p className="mt-2 text-sm text-[#5c4632]">
+              <p className="mt-2 text-sm text-[var(--site-muted)]">
                 Thank you,{" "}
-                <strong className="text-[#2b1e14]">{successData.name}</strong>.
-                Your digital Kankotri inquiry has been delivered directly to our
-                studio inbox.
+                <strong className="text-[var(--site-text)]">
+                  {successData.name}
+                </strong>
+                . Your digital Kankotri inquiry has been delivered directly to
+                our studio inbox.
               </p>
 
-              <div className="mt-5 rounded-2xl border border-[#8c5f18]/20 bg-[#fdf9f1] p-4 text-left text-xs text-[#5c4632]">
+              <div className="mt-5 rounded-xl border border-[var(--site-border)] bg-[var(--site-bg)] p-4 text-left text-xs text-[var(--site-muted)]">
                 <div className="flex justify-between py-1">
-                  <span className="text-[#8c5f18]">Wedding Date:</span>
-                  <span className="font-medium text-[#2b1e14]">
+                  <span className="text-[var(--site-accent)]">
+                    Wedding Date:
+                  </span>
+                  <span className="font-medium text-[var(--site-text)]">
                     {successData.eventDate}
                   </span>
                 </div>
                 <div className="flex justify-between py-1">
-                  <span className="text-[#8c5f18]">Selected Theme:</span>
-                  <span className="font-medium text-[#2b1e14]">
+                  <span className="text-[var(--site-accent)]">
+                    Selected Theme:
+                  </span>
+                  <span className="font-medium text-[var(--site-text)]">
                     {successData.theme}
                   </span>
                 </div>
@@ -401,7 +401,7 @@ export function FooterSection() {
               <button
                 type="button"
                 onClick={() => setSuccessData(null)}
-                className="mt-6 w-full cursor-pointer rounded-full bg-gradient-to-r from-[#8c5f18] to-[#6e470c] px-6 py-3 text-sm font-semibold text-[#fffdf8] transition-transform hover:scale-[1.02]"
+                className="mt-6 w-full cursor-pointer rounded-full bg-[var(--site-accent)] px-6 py-3 text-sm font-semibold text-[var(--site-accent-fg)] transition-opacity hover:opacity-90"
               >
                 Done
               </button>
